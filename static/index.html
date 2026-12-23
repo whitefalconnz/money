@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="jm-mode" content="local">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Money">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="/icon.png">
+<title>__APP_NAME__</title>
+<link rel="icon" href="/icon.png">
+<style>
+/* ------------------------------------------------------------------
+   One number on a white page. Two colours, one typeface. The type itself
+   carries the information, so nothing has to be drawn around it:
+
+     - size is how much. hollow is owed. thin is uncertain
+     - anything underlined can be pressed. anything in a black box is chosen
+     - every number opens into the numbers it's made of
+     - every date takes the whole page to that day
+
+   Typeface: Hanken Grotesk, (c) 2021 The Hanken Grotesk Project Authors, github.com/marcologous/hanken-grotesk,
+   SIL Open Font License 1.1 (openfontlicense.org). Cut down to the characters used here.
+------------------------------------------------------------------- */
+@font-face { font-family: "Hanken"; font-weight: 100 900; font-display: block; src: url(data:font/woff2;base64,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) format("woff2"); }
+@font-face { font-family: "Hanken"; font-weight: 100 900; font-display: block; src: url(data:font/woff2;base64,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) format("woff2"); unicode-range: U+100-101, U+112-113, U+12A-12B, U+14C-14D, U+16A-16B; }
+:root { --paper: #fff; --ink: #000; --bg: var(--paper); --fg: var(--ink); --edge: 32px; --rise: 26vh; }
+html.inv { --paper: #000; --ink: #fff; }
+html.m { --edge: 20px; --rise: 132px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+html { overflow-x: hidden; overflow-x: clip; }
+body { font: 450 16px/1.45 "Hanken", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+button, input, select { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; border-radius: 0; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+#stage { margin: 0 var(--edge); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 100vh; padding-bottom: 5vh; }
+#stage.opened { display: block; min-height: 0; padding: 78px 0 calc(var(--rise) + 60px); }
+
+/* rows: a number, then its name. under the pointer the whole width turns to ink */
+.row { display: flex; align-items: baseline; gap: 12px; padding: 1px var(--edge) 1px calc(var(--edge) + var(--d) * 40px); margin: 0 calc(-1 * var(--edge)); cursor: pointer; outline: 0; user-select: none; -webkit-user-select: none; background: var(--bg); color: var(--fg); }
+.row:focus-visible { --bg: var(--ink); --fg: var(--paper); }
+@media (hover: hover) {
+  .row:not(.root):hover, .w:hover, #sugg .c:hover { --bg: var(--ink); --fg: var(--paper); background: var(--bg); color: var(--fg); }
+  .row:hover .sp { opacity: 1; }
+}
+.val { white-space: nowrap; flex: none; line-height: 1.12; letter-spacing: -.03em; font-kerning: none; }
+.num { display: inline-block; transform-origin: 0 50%; }
+.val s { font-size: 16px; font-weight: 450; letter-spacing: 0; margin-left: 10px; text-decoration-thickness: 1px; -webkit-text-stroke: 0; color: var(--fg); }
+.hollow .num { color: var(--bg); -webkit-text-stroke: var(--st, 2px) var(--fg); paint-order: stroke fill; letter-spacing: .005em; }
+.num i { font-style: normal; }
+.hollow .num i { margin-right: .09em; }
+.name { text-transform: lowercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-bottom: 2px; }
+.fill { flex: 1; }
+.sp { flex: none; align-self: center; padding: 6px 0 6px 20px; opacity: 0; line-height: 0; }
+.sp svg { width: 160px; height: 28px; display: block; overflow: visible; }
+.sp polyline { stroke-width: 1.75; }
+.row:focus-visible .sp { opacity: 1; }
+
+.num { position: relative; }
+.lv { position: absolute; inset: 0; color: var(--fg); }
+.num .lv, .num .lv i { color: var(--fg); }
+.aside { white-space: nowrap; flex: none; padding-bottom: 2px; font-weight: 300; }
+.row.week:not(.up) { margin-top: 20px; }
+.head .aside { margin-left: 10px; }
+.facts .r .w { max-width: none; overflow-wrap: normal; }
+
+/* the number */
+.row.root { line-height: 1; padding: 0; margin: 0; align-items: flex-start; gap: 0; background: none; color: inherit; }
+.row.root .val { line-height: .94; letter-spacing: -.04em; margin-left: -.045em; position: relative; }
+.row.root .val.hollow .num { letter-spacing: -.01em; }
+.row.root .val s { position: absolute; left: 100%; top: 40px; font-size: 20px; line-height: 1.3; margin-left: 14px; }
+#stage:not(.opened) .row.root .val s { left: .06em; top: 100%; margin: 14px 0 0; }
+.row.root .unit { font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: 0; margin: 0 0 0 8px; flex: none; order: 1; }
+
+.row.root .sp { order: 2; align-self: flex-end; margin-left: auto; padding: 10px 0 10px 24px; }
+.row.root .sp svg { height: 40px; }
+.row.root { position: relative; }
+#stage:not(.opened) .row.root .sp { position: absolute; right: 0; top: 100%; margin: 6px 0 0; }
+.row.root:focus-visible .num { text-decoration: underline; text-decoration-thickness: .02em; text-underline-offset: .08em; }
+.row.root + .kids, .row.root + .story { margin-top: 26px; }
+
+/* words you can press */
+.w { padding: 2px 6px; margin: 0 -6px; outline: 0; max-width: 100%; text-align: left; overflow-wrap: anywhere; color: var(--fg); }
+.w:focus-visible, .w:active, .w.on { --bg: var(--ink); --fg: var(--paper); background: var(--bg); }
+.w.d { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.w.on { margin: 0; }
+.words { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 26px; margin: 18px 0; }
+
+/* what opens under a row */
+.story { padding: 14px 0 34px calc(var(--d) * 40px); }
+.story.in .chart, .form.in, .story.in .facts { animation: in .3s ease-out; }
+@keyframes in { from { opacity: 0; } }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 230px; overflow: visible; cursor: crosshair; }
+.chart text { font: 500 16px "Hanken", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: var(--fg); paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 30px 40px; margin: 30px 0; }
+.facts h2, #sugg h2 { font-size: 16px; font-weight: 700; margin: 0 0 6px; line-height: 1.45; }
+.facts p, .facts > div:not(.f) { margin: 0; max-width: 60ch; }
+.facts .r { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.facts .r b { font-size: 26px; line-height: 1.3; font-weight: 500; letter-spacing: -.03em; white-space: nowrap; }
+.facts .r b.soft { font-weight: 300; }
+.facts .r span { min-width: 0; }
+.form .facts { display: block; margin: 0 0 18px; }
+.facts .r .words { margin: 6px 0 10px; gap: 6px 18px; }
+
+/* forms: a sentence with blanks in it */
+.form { padding: 30px 0 6px; }
+.say { font-size: clamp(28px, 3.5vw, 46px); line-height: 1.5; letter-spacing: -.025em; font-weight: 500; max-width: 24em; }
+.say input, .say select { border-bottom: 2px solid var(--fg); outline: 0; line-height: 1.15; max-width: 100%; -webkit-appearance: none; appearance: none; vertical-align: baseline; cursor: pointer; }
+.say input { cursor: text; }
+.nb { white-space: nowrap; }
+.say input[type=date] { font-size: .8em; }
+.form input::placeholder, #q::placeholder { color: var(--fg); opacity: 1; font-weight: 200; }
+.form input:focus::placeholder { opacity: .7; }
+.say input:focus, .say select:focus-visible { background: var(--fg); color: var(--bg); }
+.say input:focus::placeholder { color: var(--bg); }
+.form .line { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; margin-bottom: 14px; }
+.form .line input { border-bottom: 2px solid var(--fg); padding: 4px 0; min-width: 0; outline: 0; flex: 1 1 200px; font-size: 24px; letter-spacing: -.02em; }
+.form .line input[type=file] { border: 0; font-size: 16px; }
+.form select option { color: #000; background: #fff; }
+
+/* first-run setup: one word, one thing to do */
+.big { font-size: clamp(64px, 14vw, 220px); font-weight: 500; line-height: .94; letter-spacing: -.055em; margin: 0 0 32px -.04em; }
+.ob .facts { max-width: 62ch; }
+.ob .facts div { margin: 0 0 10px; max-width: none; }
+.ob .line { max-width: 640px; display: block; margin-bottom: 20px; }
+.ob .line label { display: block; }
+.ob .line input { width: 100%; }
+.ob .count { margin: 0 0 10px; }
+html.ob #cmd, html.ob #time, html.ob #status, html.ob body::after { display: none; }
+
+/* status: only when there's something to say */
+#status { position: fixed; top: 0; left: 0; right: 0; padding: 22px var(--edge) 0; pointer-events: none; z-index: 3; }
+#status:not(:empty) { background: var(--bg); padding-bottom: 8px; }
+#status > div { pointer-events: auto; display: flex; flex-wrap: wrap; gap: 0 28px; width: fit-content; background: var(--bg); }
+#status .w { margin-left: 2px; }
+
+/* the prompt */
+#cmd { position: fixed; left: var(--edge); bottom: 34px; z-index: 4; transition: transform .35s cubic-bezier(.2, .85, .2, 1); }
+#q { width: 44px; height: 44px; outline: 0; font-size: 28px; font-weight: 500; caret-color: var(--fg); cursor: pointer; }
+#cmd:not(.open) #q::placeholder { font-weight: 500; }
+html.timing #cmd:not(.open) { transform: translateY(calc(var(--rise) * -.5)); }
+#sugg, #qx { display: none; }
+#cmd.open { inset: 0; background: var(--bg); padding: 22px var(--edge) 0; display: flex; flex-direction: column; overflow: hidden; transform: none; transition: none; }
+#cmd.open #q { order: 0; flex: none; width: calc(100% - 90px); height: auto; font-size: clamp(40px, 7vw, 96px); line-height: 1.2; letter-spacing: -.045em; cursor: text; }
+#cmd.open #qx { display: block; position: absolute; right: calc(var(--edge) + 6px); top: 26px; z-index: 1; }
+#cmd.open #sugg { display: block; order: 1; flex: 1; min-height: 0; overflow: hidden auto; padding: 26px 0 40px; margin: 0 calc(-1 * var(--edge)); overscroll-behavior: contain; }
+#sugg.all { columns: 4 230px; column-gap: 40px; padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
+#sugg section { break-inside: avoid; margin: 0 0 30px; }
+#sugg section.how { break-inside: auto; }
+#sugg .how div { margin-bottom: 7px; break-inside: avoid; }
+#sugg .how b { font-weight: 450; }
+#sugg.all .c span + span { display: none; }
+#sugg.all .c { padding: 2px 6px; margin: 0 -6px; width: fit-content; cursor: pointer; background: var(--bg); color: var(--fg); }
+#sugg.hits > div { display: flex; align-items: baseline; gap: 14px; padding: 2px var(--edge); font-size: 30px; line-height: 1.35; letter-spacing: -.025em; font-weight: 500; cursor: pointer; background: var(--bg); color: var(--fg); }
+#sugg.hits span + span { font-size: 16px; letter-spacing: 0; font-weight: 450; }
+#sugg .c.sel, #sugg .c:active { --bg: var(--ink); --fg: var(--paper); }
+
+/* a clean edge for the page to end on, above the prompt and the line */
+body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 82px; background: var(--bg); z-index: 1; transition: height .4s cubic-bezier(.2, .85, .2, 1); }
+html.timing body::after { height: calc(82px + var(--rise) * .5); }
+
+/* the line of time. flat until you touch it, then it rises into your history */
+#time { position: fixed; left: 0; right: 0; bottom: 0; height: 30px; cursor: ew-resize; z-index: 2; touch-action: none; }
+#time::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-top: 2px solid var(--fg); }
+.land { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--rise); pointer-events: none; transform: scaleY(0); transform-origin: 50% 100%; transition: transform .4s cubic-bezier(.2, .85, .2, 1); overflow: visible; }
+#time.up .land { transform: none; }
+#time.held .land { transform: scaleY(.5); }
+#ink path { fill: var(--fg); }
+#edge path { fill: none; stroke: var(--fg); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#edge .ahead { stroke-dasharray: 5 4; }
+#tick { position: absolute; bottom: 0; width: 2px; margin-left: -1px; height: 12px; background: var(--fg); transition: height .4s cubic-bezier(.2, .85, .2, 1); }
+#now { position: absolute; bottom: 0; width: 1px; height: 7px; background: var(--fg); }
+#time.up:hover #tick, #time.up:hover #tdate { transition: none; }
+#tdate { position: absolute; bottom: 16px; white-space: nowrap; font-weight: 500; background: var(--bg); padding: 0 6px; display: none; transition: bottom .4s cubic-bezier(.2, .85, .2, 1); }
+
+.qr { display: block; width: 232px; height: 232px; margin: 0 0 18px -18px; }
+html.inv .qr { margin-left: 0; }
+.sel-ok { user-select: text; -webkit-user-select: text; word-break: break-all; }
+
+/* ------------------------------------------------------------------
+   Phone. Same rules, rebuilt for a thumb. One number fills the width.
+   Tapping a number makes it the number; the ones above it lead back out.
+------------------------------------------------------------------- */
+html.m body { font-size: 17px; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; overflow-x: hidden; overflow-x: clip; }
+html.m #status { position: sticky; top: 0; left: auto; right: auto; padding: calc(env(safe-area-inset-top) + 10px) var(--edge) 0; background: var(--bg); pointer-events: auto; }
+html.m #status > div { display: block; width: auto; padding: 0 0 6px; }
+html.m #status .l { display: block; padding: 4px 0; }
+html.m #stage { min-height: 86vh; min-height: 86dvh; padding-bottom: 8vh; }
+html.m #stage.opened { min-height: 0; padding: 4px 0 230px; }
+html.m .row { min-height: 52px; align-items: baseline; padding: 6px var(--edge); gap: 10px; touch-action: pan-y; -webkit-touch-callout: none; }
+html.m .row.up { min-height: 44px; padding-top: 9px; padding-bottom: 9px; }
+html.m .row:not(.root):active { --bg: var(--ink); --fg: var(--paper); }
+html.m .head { display: flex; align-items: center; min-height: 56px; text-transform: lowercase; margin-top: 6px; }
+html.m .spb { padding: 14px 0 14px 24px; line-height: 0; }
+html.m .spb .sp { opacity: 1; padding: 0; }
+html.m .spb svg { width: 110px; height: 28px; }
+html.m .row.root { padding: 0; margin: 0 0 22px; min-height: 0; align-items: flex-start; gap: 0; }
+html.m .row.root .unit { font-size: 20px; margin: -2px -10px 0 0; padding: 0 10px 22px 8px; background: none; color: inherit; }
+html.m .row.root .val { white-space: normal; }
+html.m .row.root .val s { position: static !important; display: block; font-size: 18px; margin: 10px 0 0 2px; }
+html.m .story { padding: 4px 0 26px; }
+html.m .row.root + .story { margin-top: 0; }
+html.m .chart svg { height: 190px; touch-action: pan-y; }
+html.m .facts { grid-template-columns: minmax(0, 1fr); gap: 28px; -webkit-user-select: none; user-select: none; }
+html.m .facts h2, html.m #sugg h2 { font-size: 17px; }
+html.m .w { padding: 11px 7px; margin: -11px -7px; }
+html.m .w.on { padding: 3px 9px; margin: 0; position: relative; }
+html.m .w.on::before { content: ""; position: absolute; inset: -9px -8px; }
+html.m #status .w { margin: -11px -7px; }
+html.m .words { gap: 26px 28px; margin: 26px 0; }
+html.m .w:focus-visible:not(.on):not(:active) { --bg: var(--paper); --fg: var(--ink); background: none; }
+html.m .form { padding-top: 20px; }
+html.m .say { font-size: 29px; line-height: 1.62; }
+html.m .form .line { flex-direction: column; align-items: stretch; gap: 18px; margin-bottom: 18px; }
+html.m .form .line input { flex: none; min-height: 48px; width: 100%; }
+html.m .big { margin-bottom: 24px; font-size: 23vw; }
+html.m.ob #stage { padding-top: calc(env(safe-area-inset-top) + 48px); }
+html.m #cmd { left: calc(var(--edge) - 8px); bottom: calc(env(safe-area-inset-bottom) + 52px); }
+html.m #q { padding: 0 8px; }
+html.m.timing #cmd:not(.open) { transform: translateY(calc(var(--rise) * -.5 + 6px)); }
+html.m #cmd.open { inset: 0; padding: calc(env(safe-area-inset-top) + 10px) var(--edge) 0; }
+html.m #cmd.open #q { padding: 0; font-size: 29px; min-height: 52px; }
+html.m #cmd.open #qx { top: calc(env(safe-area-inset-top) + 22px); }
+html.m #cmd.open #sugg { padding: 18px 0 55vh; touch-action: pan-y; }   /* up and down only */
+html.m #sugg.all { columns: auto; }
+html.m #sugg.all .c { display: flex; align-items: center; min-height: 46px; width: auto; padding: 0 var(--edge); margin: 0 calc(-1 * var(--edge)); }
+html.m #sugg.hits > div { min-height: 54px; font-size: 26px; flex-wrap: wrap; align-content: center; gap: 0 12px; }
+html.m #sugg div, html.m #sugg span { overflow-wrap: anywhere; min-width: 0; }
+html.m #time { height: 46px; bottom: env(safe-area-inset-bottom); }
+html.m body::after { height: calc(env(safe-area-inset-bottom) + 98px); }
+html.m.timing body::after { height: calc(env(safe-area-inset-bottom) + 98px + var(--rise) * .5); }
+@media (max-width: 700px) { html:not(.m) { --edge: 18px; } .row { padding-left: calc(var(--edge) + var(--d) * 18px); } .story { padding-left: calc(var(--d) * 18px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body ontouchstart="">
+<div id="status" aria-live="polite"></div>
+<main id="stage"></main>
+<div id="cmd"><div id="sugg"></div><button id="qx" class="w d" type="button">close</button><input id="q" placeholder="_" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type to find anything or run a command"></div>
+<div id="time"><svg id="ink" class="land" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg><svg id="edge" class="land" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/><path class="ahead"/></svg><i id="now"></i><i id="tick"></i><span id="tdate"></span></div>
+
+<script>
+const UI_VERSION = "25";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const PARAMS = new URLSearchParams(location.search);
+const MOBILE = PARAMS.has("m") ? PARAMS.get("m") === "1" : matchMedia("(hover: none) and (pointer: coarse)").matches;
+document.documentElement.classList.toggle("m", MOBILE);
+// Away from home this same page is published on its own, with the numbers beside it as a locked file.
+// The key that opens it is the part of your link after #k=. Browsers never send that part anywhere.
+const CLOUD = (document.querySelector('meta[name="jm-mode"]') || {}).content === "cloud";
+let bundle = null, shownBuilt = null, hinted = false; try { hinted = localStorage.getItem("jm-hint") === "1"; } catch (e) {}
+function cloudKey() { const m = /[#&]k=([\w-]+)/.exec(location.hash); try { if (m) localStorage.setItem("jm-k", m[1]); return m ? m[1] : localStorage.getItem("jm-k"); } catch (e) { return m ? m[1] : null; } }
+async function unlock(buf, key) {
+  const b = new Uint8Array(buf), sub = crypto.subtle, te = new TextEncoder(), H = { name: "HMAC", hash: "SHA-256" };
+  if (b.length < 52 || b[0] !== 74 || b[1] !== 77 || (b[2] !== 49 && b[2] !== 50)) throw new Error("data");
+  const k = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  const root = await sub.importKey("raw", k, H, false, ["sign"]);
+  const ek = await sub.sign("HMAC", root, te.encode("enc")), mk = await sub.sign("HMAC", root, te.encode("mac"));
+  const body = b.subarray(0, b.length - 32), tag = b.subarray(b.length - 32);
+  if (!(await sub.verify("HMAC", await sub.importKey("raw", mk, H, false, ["verify"]), tag, body))) throw new Error("key");
+  const alg = b[2] === 50 ? { name: "AES-CTR", counter: body.subarray(4, 20), length: 32 } : { name: "AES-CBC", iv: body.subarray(4, 20) };
+  const plain = await sub.decrypt(alg, await sub.importKey("raw", ek, alg.name, false, ["decrypt"]), body.subarray(20));
+  if (body[3] !== 1) return JSON.parse(new TextDecoder().decode(plain));
+  const out = new Blob([plain]).stream().pipeThrough(new DecompressionStream("deflate"));
+  return JSON.parse(await new Response(out).text());
+}
+// Two places to read from. "live" is updated by your computer the moment it syncs, and by GitHub every 15 minutes
+// when the computer's off. The copy beside this page is the fallback. Whichever is newest wins.
+const REPO = ((document.querySelector('meta[name="jm-repo"]') || {}).content || "") || (location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] + "/" + location.pathname.split("/")[1] : "");
+async function grab(url, opts, key) { try { const r = await fetch(url, opts); if (!r.ok) return { miss: true }; return { b: await unlock(await r.arrayBuffer(), key) }; } catch (e) { return { bad: e && e.message === "key", miss: true }; } }
+// GitHub gives the very latest copy through its API, but only lets one internet connection ask 60 times an hour
+// without signing in. So: ask the API when the page is opened or brought back, and at most every 90 seconds after
+// that. In between, and whenever the API says "slow down", read the plain file address instead (up to 5 minutes behind).
+let urgent = true, apiAt = 0, apiOff = 0;
+async function grabLive(key) {
+  if (!REPO || typeof DecompressionStream !== "function") return { miss: true };
+  const now = Date.now();
+  if (now > apiOff && (urgent || now - apiAt > 90000)) {
+    apiAt = now; urgent = false;
+    try {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/contents/data.enc?ref=live`, { cache: "no-store", headers: { Accept: "application/vnd.github.raw" } });
+      if (r.status === 403 || r.status === 429) apiOff = now + 15 * 60000;
+      else if (r.ok) return { b: await unlock(await r.arrayBuffer(), key) };
+    } catch (e) { if (e && e.message === "key") return { bad: true, miss: true }; }
+  }
+  return grab(`https://raw.githubusercontent.com/${REPO}/live/data.enc`, { cache: "no-store" }, key);
+}
+async function cloudApi(p, body) {
+  if (body !== undefined) return { ok: false, error: "this copy is for looking. change things on your computer" };
+  if (p === "/api/state" || !bundle) {
+    const key = cloudKey(); if (!key) throw new Error("nokey");
+    const here = !bundle || !bundle.live ? grab("data.enc?" + Date.now(), { cache: "no-store" }, key) : Promise.resolve({ miss: true });
+    const [a, b] = await Promise.all([grabLive(key), here]);
+    const got = [a.b, b.b].filter(Boolean).sort((x, y) => (y.built || "").localeCompare(x.built || ""))[0];
+    if (got) { if (a.b === got) got.live = true; if (!bundle || (got.built || "") >= (bundle.built || "")) bundle = got; }
+    else if (!bundle) throw new Error(a.bad || b.bad ? "key" : "offline");
+  }
+  return bundle[p.split("?")[0]];
+}
+// The store apps and the web version: the numbers live on a server, and this page holds a session key for it.
+const HOSTED = (document.querySelector('meta[name="jm-mode"]') || {}).content === "hosted";
+const SERVER = ((document.querySelector('meta[name="jm-server"]') || {}).content || "").replace(/\/+$/, "");
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const plugin = name => (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[name]) || null;
+const keep = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+let session = HOSTED ? keep.get("jm-session") : null, ME = null;
+async function hostedApi(p, body) {
+  const h = session ? { Authorization: "Bearer " + session } : {};
+  const r = await fetch(SERVER + p, body === undefined ? { headers: h, cache: "no-store" } : { method: "POST", headers: { "Content-Type": "application/json", ...h }, body: JSON.stringify(body) });
+  if (r.status === 401 && !p.startsWith("/auth/")) { session = null; keep.set("jm-session", null); throw new Error("signedout"); }
+  return r.json();
+}
+const api = HOSTED ? hostedApi : CLOUD ? cloudApi : async (p, body) => (await fetch(p, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
+const ago = iso => { const m = (Date.now() - new Date(iso).getTime()) / 6e4; return m < 1 ? "just now" : m < 1.5 ? "a minute ago" : m < 90 ? Math.round(m) + " minutes ago" : m < 2880 ? Math.round(m / 60) + " hours ago" : Math.round(m / 1440) + " days ago"; };
+const fmt = (n, d = 0) => { const r = Math.abs(n) < (d ? .005 : .5) ? 0 : n; return (r < 0 ? "−" : "") + Math.abs(r).toLocaleString("en-NZ", { minimumFractionDigits: d, maximumFractionDigits: d }); };
+const signed = (n, d = 0) => (Math.abs(n) < .5 ? "" : n > 0 ? "+" : "") + fmt(n, d);
+const dayOf = iso => new Date(iso.slice(0, 10) + "T00:00:00");
+const shortDate = iso => dayOf(iso).toLocaleDateString("en-NZ", { day: "numeric", month: "short", year: "numeric" });
+const monthYear = iso => dayOf(iso).toLocaleDateString("en-NZ", { month: "short", year: "numeric" });
+const per = { weekly: "week", fortnightly: "fortnight", monthly: "month" };
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+// "12,000", "$12 000", "12k", "1.5m" and "−250.50" are all numbers. Anything else isn't (rather than guessing from its first digits).
+const parseNum = s => { const m = /^([+-]?\d*\.?\d+)([km])?$/.exec(String(s).trim().toLowerCase().replace(/[,\s$]/g, "").replace(/−/g, "-")); return m ? parseFloat(m[1]) * (m[2] === "k" ? 1e3 : m[2] === "m" ? 1e6 : 1) : NaN; };
+
+// ---------------------------------------------------------------- state
+let S = null, X = null, T = [], N = {};
+let open = new Set(), story = new Set(), just = null;
+let asOf = null, peek = null;            // pinned day, and the day under the pointer
+let lens = 0;                            // 0 dollars, 1 share, 2 change in 30 days, 3 change in a year, 4 gain or loss from prices
+let range = 365;                         // how much history the lines show (0 = all)
+let F = {};                              // what-if multipliers by account or holding
+let showEmpty = false, adding = false, importing = false, editing = null, picking = null, deleting = null, sorting = null;
+let note = "", busy = "", charts = [], tHover = false;
+let ob = null;                           // first-run setup, when it's showing: { step, msg, note, lines, running, qr, failed }
+let focus = "nw";                        // phone: the number you're looking at
+let phonePanel = false, P = null;        // Mac: the "see this on your phone" panel
+const LENS = [["$", "dollars"], ["%", "share of what you own"], ["30d", "change in 30 days"], ["1y", "change in a year"], ["±%", "gain or loss from prices"]];
+
+function setInv(on) {
+  document.documentElement.classList.toggle("inv", on); store.set("inv", on ? "1" : "");
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = on ? "#000000" : "#ffffff";
+  try { window.webkit.messageHandlers.jm.postMessage({ invert: on }); } catch (e) {}
+}
+setInv(store.get("inv") === "1");
+
+// ---------------------------------------------------------------- the tree
+const sumToday = c => c.kids.reduce((s, k) => s + k.leaf.value, 0);
+function build() {
+  const cname = Object.fromEntries(X.classes.map(c => [c.key, c.name]));
+  const live = l => showEmpty || Math.abs(l.value) >= .005 || l.series.some(v => Math.abs(v) >= .005);
+  const mk = (id, name, kind, extra) => Object.assign({ id, name, kind, kids: [] }, extra);
+  const leafNode = l => { const n = mk(l.key, l.name, "leaf", { leaf: l }); n.kids = l.holdings.filter(h => h.value > .5).map(h => mk(l.key + "/" + h.code, h.name || h.code, "holding", { h })); return n; };
+  const big = (a, b) => Math.abs(b.leaf.value) - Math.abs(a.leaf.value);
+  const root = mk("nw", "net worth", "root"), own = mk("own", "own", "side"), owe = mk("owe", "owe", "side");
+  X.classes.filter(c => c.key !== "debt").forEach(c => {
+    const ls = X.leaves.filter(l => l.cls === c.key && live(l));
+    if (ls.length) own.kids.push(mk("c:" + c.key, cname[c.key], "cls", { cls: c.key, kids: ls.map(leafNode).sort(big) }));
+  });
+  own.kids.sort((a, b) => Math.abs(sumToday(b)) - Math.abs(sumToday(a)));      // largest first
+  owe.kids = X.leaves.filter(l => l.cls === "debt" && live(l)).map(leafNode).sort(big);
+  root.kids = owe.kids.length ? [own, owe] : [own];
+  buildBudget(root);
+  N = {};
+  (function walk(n, parent, depth, sign) { n.parent = parent; n.depth = depth; n.sign = sign; N[n.id] = n; n.kids.forEach(k => walk(k, n, depth + 1, k.id === "owe" || k.id === "b:out" ? -1 : sign)); })(root, null, 0, 1);
+}
+let TODAY = 0, chartTo = null, holdCharts = false;
+const last = () => TODAY;                 // today. Everything after it is the future, at this rate
+const end = () => X.dates.length - 1;     // the furthest the future goes
+const cur = () => peek ?? asOf ?? last();
+
+function leafVal(l, i, wi) {
+  const base = l.series[i]; if (!wi) return base;
+  const f = F[l.key] ?? 1, hs = l.holdings;
+  if (!hs.length || !l.value) return base * f;
+  let sum = 0, sumF = 0; hs.forEach(h => { sum += h.value; sumF += h.value * (F[l.key + "/" + h.code] ?? 1); });
+  return f * (base / l.value) * (l.value - sum + sumF);
+}
+function raw(n, i, wi) {
+  if (n.kind === "line") return n.line.week * (wi ? F[n.id] ?? 1 : 1) * (n.line.dir === "out" ? -1 : 1);
+  if (n.kind === "leaf") return leafVal(n.leaf, i, wi);
+  if (n.kind === "holding") { const l = n.parent.leaf; return l.value ? n.h.value * (l.series[i] / l.value) * (wi ? (F[l.key] ?? 1) * (F[n.id] ?? 1) : 1) : 0; }
+  let s = 0; for (const k of parts(n)) s += raw(k, i, wi); return s;
+}
+const val = (n, i, wi) => raw(n, i, wi) * n.sign;
+function isEst(n, i) {
+  if (n.kind === "leaf") return !!n.leaf.est[i];
+  if (n.kind === "holding") return i !== last();
+  if (flowing(n)) return false;
+  return parts(n).some(k => isEst(k, i));
+}
+function back(i, days) {
+  const target = T[i] - days * 864e5 + 2 * 36e5; let j = null;      // two hours of give, for daylight saving
+  for (let k = 0; k <= i; k++) { if (T[k] <= target) j = k; else break; }
+  if (j === null && T[0] <= target + 14 * 864e5 && i > 0) j = 0;
+  return j;
+}
+// ---------------------------------------------------------------- the future, at this rate
+// Each account carries on the way it has been going: its trend over the last six months (money in and out, and
+// prices, all together). Anything on a schedule, like a loan repayment, follows the schedule exactly. A debt stops
+// at zero and nothing you own goes below zero. The future is shown like an estimate: with ~ and a dashed line.
+const YEARS = 30, PAST_W = .7, DAY = 864e5;      // how far ahead, and how much of the line of time the past takes
+const isoOf = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+function trend(l) {
+  if (l.source === "manual") return 0;
+  if (Math.abs(l.value) < .005) return 0;                                            // empty or closed: it stays that way
+  const L = TODAY; let j = back(L, 182) ?? 0;
+  while (j < L && l.est[j] && l.series[j] === l.series[j + 1]) j++;                   // a flat guess from before it was known says nothing
+  if ((T[L] - T[j]) / DAY < 28) return 0;                                            // not enough history to say
+  let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let i = j; i <= L; i++) { const x = (T[i] - T[L]) / DAY, y = l.series[i]; n++; sx += x; sy += y; sxx += x * x; sxy += x * y; }
+  const d = n * sxx - sx * sx; return d > 0 ? (n * sxy - sx * sy) / d : 0;        // dollars a day
+}
+function periods(sc, t) {
+  if (!sc || !sc.amount || !sc.next) return 0;
+  const first = dayOf(sc.next).getTime(); if (t < first) return 0;
+  if (sc.every === "monthly") { const a = new Date(first), b = new Date(t); let k = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth(); if (b.getDate() < Math.min(a.getDate(), new Date(b.getFullYear(), b.getMonth() + 1, 0).getDate())) k--; return k + 1; }
+  return Math.floor(Math.round((t - first) / DAY) / (sc.every === "weekly" ? 7 : 14)) + 1;
+}
+function ahead(l, t) {
+  const v0 = l.value, days = (t - T[TODAY]) / DAY;
+  if (l.sched && l.sched.amount) { const n = periods(l.sched, t); return l.cls === "debt" ? -Math.max(0, Math.abs(v0) + l.sched.amount * n) : Math.max(0, v0 + l.sched.amount * n); }
+  let v = v0 + l.rate * days;
+  if (v0 >= 0 && v < 0) v = 0; if (v0 < 0 && v > 0) v = 0;
+  return v;
+}
+function project() {
+  if (X._p) { TODAY = X._p - 1; return; }          // already done for this copy of the numbers
+  TODAY = X.dates.length - 1; X._p = TODAY + 1; if (TODAY < 0) return;
+  const t0 = T[TODAY], fut = [];
+  const d0 = new Date(t0), y = d0.getFullYear(), mo = d0.getMonth(), dd = d0.getDate();          // by the calendar, so clock changes don't shift a day
+  for (let w = 1; w <= 104; w++) fut.push(new Date(y, mo, dd + w * 7).getTime());                // weekly for two years, then monthly
+  for (let m = 25; m <= YEARS * 12; m++) fut.push(new Date(y, mo + m, Math.min(dd, new Date(y, mo + m + 1, 0).getDate())).getTime());
+  for (const l of X.leaves) { l.rate = trend(l); for (const t of fut) { l.series.push(Math.round(ahead(l, t) * 100) / 100); l.est.push(3); } }
+  X.dates.push(...fut.map(isoOf)); T.push(...fut);
+}
+const inDays = days => { const t = T[TODAY] + days * DAY; let b = TODAY, bd = Infinity; for (let i = TODAY; i <= end(); i++) { const d = Math.abs(T[i] - t); if (d < bd) { bd = d; b = i; } } return b; };
+function goAhead(days) { asOf = days ? inDays(days) : null; peek = null; paint(); }
+const fromNow = i => { const d = (T[i] - T[TODAY]) / DAY; return d < 45 ? Math.round(d / 7) + " weeks" : d < 700 ? Math.round(d / 30.4) + " months" : (d / 365.25).toFixed(d < 3650 ? 1 : 0).replace(/\.0$/, "") + " years"; };
+
+function keysUnder(n) { if (n.kind === "leaf" || n.kind === "holding" || n.kind === "line") return [n.id]; return parts(n).flatMap(keysUnder); }
+const under = (n, id) => { for (let p = n; p; p = p.parent) if (p.id === id) return true; return false; };
+
+// What prices did, apart from money going in or out. Each holding has a price and a number of units for every day
+// since it was first recorded. A day's gain is yesterday's units times the change in price, so buying more never counts
+// as a gain. Percentages are chained day by day, which keeps a top-up from watering them down.
+function priced(n, out = []) { if (n.kind === "holding") { if (n.h.p) out.push(n.h); } else if (n.kind === "leaf") n.leaf.holdings.forEach(h => { if (h.p) out.push(h); }); else if (!flowing(n)) parts(n).forEach(k => priced(k, out)); return out; }
+function gain(n, a, b) {
+  const hs = priced(n).filter(h => h.code !== "NZD"); let d = 0, r = 1, from = null; b = Math.min(b, last());
+  for (let t = Math.max(1, a + 1); t <= b; t++) {
+    let num = 0, den = 0;
+    for (const h of hs) { const p0 = h.p[t - 1], p1 = h.p[t], q = h.q[t - 1]; if (p0 === null || p1 === null || !q) continue; num += q * (p1 - p0); den += q * p0; }
+    if (den > 0) { if (from === null) from = t - 1; d += num; r *= 1 + num / den; }
+  }
+  return from === null ? null : { d: d * (n.sign < 0 ? -1 : 1), r: r - 1, from };
+}
+const gainFrom = i => range ? (back(i, range) ?? 0) : 0;      // follows the 3 months / 1 year / all choice
+const pctText = r => (Math.abs(r) < .0005 ? "" : r > 0 ? "+" : "−") + Math.abs(r * 100).toFixed(1) + "%";
+function lensText(n, i, wi, big) {
+  if (flowing(n)) return flowText(n, i, wi);
+  if (lens === 4) { if (i > last()) return "—"; const g = gain(n, gainFrom(i), i); return g ? pctText(g.r) : "—"; }
+  const v = val(n, i, wi);
+  if (lens === 0) return fmt(v, big && n.kind === "root" ? 2 : 0);
+  if (lens === 1) { const o = val(N.own, i, wi); return o ? (v / o * 100).toFixed(1) + "%" : "—"; }
+  const j = back(i, lens === 2 ? 30 : 365);
+  return j === null ? "—" : (signed(v - val(n, j, wi)) || "0");
+}
+function valHTML(n, big) {
+  const i = cur(), changed = Math.abs(val(n, i, true) - val(n, i, false)) > .5;
+  const now = (lens !== 4 && isEst(n, i) ? "~" : "") + lensText(n, i, true, big), was = changed ? `<s>${lensText(n, i, false, big)}</s>` : "";
+  return `<span class="num">${now.replace(/,/g, "<i>,</i>")}</span>${was}`;
+}
+
+// ---------------------------------------------------------------- the type does the work
+// Three rules, and nothing else is drawn to explain them:
+//   size     how much it is. every part is drawn to the same scale (the area of a number follows its amount)
+//   hollow   what you owe. solid is what you own
+//   weight   how sure it is. a known figure is firm, an estimate is lighter, and the further into the future the thinner
+function weight(n, i) {
+  if (i > last()) return Math.round(480 - 380 * Math.min(1, Math.sqrt((T[i] - T[last()]) / (YEARS * 365.25 * DAY))));
+  return isEst(n, i) ? 300 : 500;
+}
+function shown(n, i) {      // the amount a number's size follows
+  if (flowing(n)) return flowSize(n, i);
+  if (lens === 2 || lens === 3) { const j = back(i, lens === 2 ? 30 : 365); return j === null ? 0 : Math.abs(val(n, i, true) - val(n, j, true)); }
+  return Math.abs(val(n, i, true));
+}
+function scaleOf(i) {       // what counts as full size: the larger side, now or on the day you're looking at
+  const top = MOBILE && N[focus] ? N[focus] : N.nw, all = parts(top).length ? parts(top) : [top];
+  if (lens === 2 || lens === 3) return Math.max(1, ...all.map(k => shown(k, i)));
+  const m = j => Math.max(...all.map(k => Math.abs(val(k, j, false)))); return Math.max(1, m(i), m(last()));
+}
+function ink(el, n, i, size) {
+  const hollow = size >= (flowing(n) ? 0 : 30) && (n.sign < 0 || ((n.kind === "root" || n.id === "b") && val(n, i, true) < -.005)), w = weight(n, i);
+  el.style.fontWeight = hollow ? (flowing(n) ? 430 : 500) : Math.max(w, size < 30 ? 350 : size < 48 ? 200 : 100);
+  el.classList.toggle("hollow", hollow);
+  if (hollow) el.style.setProperty("--st", Math.max(size < 30 ? 1 : 1.3, size * .036 * (.35 + .65 * w / 500)).toFixed(2) + "px");
+  const num = el.querySelector(".num"), was = num && num.querySelector(".lv"); if (was) was.remove();
+  const lv = num && hollow && flowing(n) ? inkOf(n, i) : 0;                // the part that's left, in ink
+  if (lv > 0) { const b = document.createElement("span"); b.className = "lv"; b.setAttribute("aria-hidden", "true"); b.innerHTML = num.innerHTML; b.style.clipPath = `inset(-20% ${((1 - lv) * 100).toFixed(1)}% -20% -5%)`; num.append(b); }
+}
+function toScale() {
+  const i = cur(), full = scaleOf(i), fullB = N.b ? flowScale(i) : 1, W = $("#stage").clientWidth, max = MOBILE ? 62 : Math.max(56, Math.min(112, innerWidth * .078)), min = MOBILE ? 18 : 17;
+  $$("#stage .row:not(.root)").forEach(r => {
+    const n = N[r.dataset.id], v = r.querySelector(".val"); if (!n || !v) return;
+    let size = min;
+    if (!r.classList.contains("up")) {
+      size = Math.max(min, max * (!flowing(n) ? 1 : MOBILE ? (n.id === "b" ? .62 : 1) : open.has("b") ? .92 : .5) * Math.sqrt(Math.min(2, shown(n, i) / (flowing(n) ? fullB : full))));
+      const text = v.firstChild.textContent, room = W - (MOBILE ? (flowing(n) ? 150 : 96) : 200 + 40 * Math.max(0, n.depth - 1));
+      size = Math.max(min, Math.min(size, room / (text.length * .56)));
+    }
+    v.style.fontSize = size.toFixed(1) + "px"; ink(v, n, i, size);
+  });
+}
+
+// When the page changes, every number travels from where it was to where it's going, growing or shrinking on the way.
+const STILL = matchMedia("(prefers-reduced-motion: reduce)");
+function places() { const m = {}; $$("#stage .row .num").forEach(e => { const r = e.closest(".row"); m[r.dataset.id] = e.getBoundingClientRect(); }); return m; }
+function travel(was) {
+  if (STILL.matches || !was) return; let k = 0;
+  $$("#stage .row").forEach(r => {
+    const e = r.querySelector(".num"), b = e.getBoundingClientRect(), a = was[r.dataset.id]; if (!b.height) return;
+    if (a && a.height) {
+      const s = a.height / b.height, x = a.left - b.left, y = a.top - b.top; if (Math.abs(x) + Math.abs(y) < 2 && Math.abs(s - 1) < .02) return;
+      e.animate([{ transform: `translate(${x}px,${y}px) scale(${s})` }, { transform: "none" }], { duration: 460, easing: "cubic-bezier(.2,.85,.2,1)" });
+    } else {
+      const o = { duration: 380, delay: Math.min(k++, 12) * 22, easing: "cubic-bezier(.2,.85,.2,1)", fill: "backwards" };
+      e.animate([{ transform: "scale(0)" }, { transform: "none" }], o);
+      const nm = r.querySelector(".name"); if (nm) nm.animate([{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }], o);
+    }
+  });
+}
+
+// ---------------------------------------------------------------- drawing
+function rangeIdx(fut) { const L = last(), E = fut && chartTo !== null ? chartTo : L, from = range ? T[L] - range * DAY : -Infinity; const out = []; for (let i = 0; i <= E; i++) if (T[i] >= from) out.push(i); return out; }
+function thin(idx, max) { if (idx.length <= max) return idx; const k = Math.ceil(idx.length / max), out = idx.filter((_, j) => j % k === 0); if (out[out.length - 1] !== idx[idx.length - 1]) out.push(idx[idx.length - 1]); return out; }
+function spark(n, w, h) {
+  const idx = thin(rangeIdx(), 48); if (idx.length < 2) return "";
+  const vs = idx.map(i => val(n, i, false)), lo = Math.min(...vs), hi = Math.max(...vs), t0 = T[idx[0]], t1 = T[idx[idx.length - 1]];
+  const p = idx.map((i, k) => ((T[i] - t0) / (t1 - t0 || 1) * w).toFixed(1) + "," + (hi - lo < .5 ? h / 2 : 1 + (hi - vs[k]) / (hi - lo) * (h - 2)).toFixed(1)).join(" ");
+  return `<span class="sp" title="History and facts"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${p}" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></span>`;
+}
+function rowHTML(n) {
+  const root = n.kind === "root";
+  let h = `<div class="row${root ? " root" : ""}${n.id === "b" ? " week" : ""}" data-id="${esc(n.id)}" tabindex="0" role="button" aria-expanded="${open.has(n.id) || story.has(n.id)}" aria-label="${esc(n.name)}" style="--d:${Math.max(0, n.depth - 1)}">` +
+    (root ? `<button class="unit w" data-act="lens" title="Change what the numbers show"></button><span class="val"></span>${spark(n, 160, 40)}`
+          : `<span class="val"></span><span class="name">${esc(n.name)}</span>${flowing(n) ? `<span class="aside"></span>` : ""}<span class="fill"></span>${flowing(n) ? flowSpark(n, 160, 28) : spark(n, 160, 28)}`) + `</div>`;
+  if (story.has(n.id)) h += storyHTML(n);
+  if (open.has(n.id) && n.kids.length) h += `<div class="kids${just === n.id ? " in" : ""}">` + n.kids.map(rowHTML).join("") + `</div>`;
+  return h;
+}
+function storyHTML(n) {
+  if (flowing(n)) return flowStory(n);
+  const d = MOBILE ? 0 : Math.max(0, n.depth - 1), W = (act, label, extra = "", cls = "d") => `<button class="w ${cls}" data-act="${act}" ${extra}>${label}</button>`;
+  const ranges = [[90, "3 months"], [365, "1 year"], [0, "all"]].map(([v, l]) => W("range", l, `data-v="${v}"`, range === v ? "on" : "d")).join("");
+  let acts = [];
+  if (n.kind === "root") {
+    if (!CLOUD) acts.push(W("sync", "sync now"), W("add", "add something"), W("badd", X.budget ? "add to the budget" : "make a budget"), W("import", "import student loan"), W("rebuild", "rebuild past year"));
+    if (S.local && !MOBILE && !HOSTED) acts.push(W("phone", "see this on your phone"));
+    if (X.leaves.some(l => Math.abs(l.value) < .005 && !l.series.some(v => Math.abs(v) >= .005)) || (X.budget && X.budget.lines.some(l => !l.amount))) acts.push(W("empty", showEmpty ? "hide what's empty" : "show what's empty"));
+    if (!CLOUD) X.hidden.forEach(hd => acts.push(W("unhide", `show ${esc(hd.name.toLowerCase())} again`, `data-key="${esc(hd.key)}"`)));
+  }
+  if (!CLOUD && n.kind === "leaf" && n.leaf.source === "sync") {
+    if (picking === n.id) X.classes.forEach(c => acts.push(W("setcls", esc(c.name.toLowerCase()), `data-id="${esc(n.id)}" data-cls="${c.key}"`, c.key === n.leaf.cls ? "on" : "d")));
+    else if (n.leaf.status === "GONE") acts.push(W("hide", "remove it and its past from net worth", `data-id="${esc(n.id)}"`));
+    else acts.push(W("pick", "counts as " + esc(X.classes.find(c => c.key === n.leaf.cls).name.toLowerCase()), `data-id="${esc(n.id)}"`), W("hide", "leave out of net worth", `data-id="${esc(n.id)}"`));
+  }
+  if (!CLOUD && n.kind === "leaf" && n.leaf.source === "manual") acts.push(W("edit", "edit", `data-mid="${n.leaf.id}"`), deleting === n.leaf.id ? W("really", "really delete", `data-mid="${n.leaf.id}"`) : W("del", "delete", `data-mid="${n.leaf.id}"`));
+  if (affected(n)) acts.push(W("undo", "undo what if", `data-id="${esc(n.id)}"`));
+  return `<div class="story${just === n.id ? " in" : ""}" style="--d:${d}">
+    <div class="chart" data-chart="${esc(n.id)}"></div>
+    <div class="words">${ranges}</div>
+    ${factsHTML(n)}
+    ${acts.length ? `<div class="words">${acts.join("")}</div>` : ""}
+    ${n.kind === "leaf" && n.leaf.source === "manual" && editing === n.leaf.id ? itemForm(n.leaf) : ""}
+  </div>`;
+}
+
+function itemForm(l) {
+  const sel = (id, opts, cur, label) => `<select id="${id}" aria-label="${label}">${opts.map(([v, t]) => `<option value="${v}"${v === cur ? " selected" : ""}>${t}</option>`).join("")}</select>`;
+  const on = l && l.sched;
+  return `<div class="form${just === "form" ? " in" : ""}">
+    <div class="say"><input id="mName" placeholder="something" aria-label="Name" autocapitalize="off" value="${esc(l ? l.name : "")}"> counts as <span class="nb">${sel("mCls", X.classes.map(c => [c.key, c.key === "debt" ? "a debt" : c.name.toLowerCase()]), l ? l.cls : "cash", "What it counts as")}.</span>
+      it's <span class="nb"><input id="mVal" placeholder="how much" inputmode="decimal" aria-label="Amount" value="${l ? l.amount : ""}">,</span> from <span class="nb"><input id="mNote" placeholder="where" autocapitalize="off" aria-label="Where from" value="${esc(l ? l.institution : "")}">.</span>
+      it changes ${sel("mEvery", [["", "only when i say"], ["weekly", "every week"], ["fortnightly", "every fortnight"], ["monthly", "every month"]], on ? l.sched.every : "", "How often it changes")}<span id="mWhen"${on ? "" : " hidden"}> by <span class="nb"><input id="mStep" placeholder="−250" inputmode="text" aria-label="Change each time" value="${on ? l.sched.amount : ""}">,</span> next on <input id="mNext" type="date" aria-label="Next change" value="${on && l.sched.next ? l.sched.next : ""}"></span>.</div>
+    ${l ? "" : `<div class="words">${[["student loan", "debt", "IRD"], ["tax to pay", "debt", "IRD"], ["tax refund", "cash", "IRD"], ["kiwisaver", "kiwisaver", ""], ["car", "property", ""]].map(p => `<button class="w d" data-act="preset" data-p='${JSON.stringify(p)}'>${p[0]}</button>`).join("")}</div>`}
+    <div class="words"><button class="w on" data-act="save">save</button><button class="w d" data-act="cancel">cancel</button></div>
+  </div>`;
+}
+// Blanks in the sentence are as wide as what's written in them.
+let pen = null;
+function hug(el) {
+  pen = pen || document.createElement("canvas").getContext("2d"); const c = getComputedStyle(el); pen.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+  const text = el.tagName === "SELECT" ? el.options[el.selectedIndex].text : el.value || el.placeholder; if (el.type !== "date") el.style.width = Math.ceil(pen.measureText(text).width + (parseFloat(c.letterSpacing) || 0) * text.length + (el.tagName === "SELECT" ? 2 : 6)) + "px";
+}
+const hugAll = () => $$(".say input, .say select").forEach(hug);
+document.addEventListener("input", e => { if (!e.target.closest || !e.target.closest(".say")) return; if (e.target.id === "bDir") { const way = e.target.value; $("#bPaid").textContent = way === "in" ? "paid by" : "paid to"; $("#bWords").placeholder = way === "in" ? "who pays you" : "any shops or people"; hugAll(); } if (e.target.id === "mEvery") { $("#mWhen").hidden = !e.target.value; hugAll(); } hug(e.target); });
+function forms() {
+  let h = "";
+  if (adding) h += adding === true ? itemForm(null) : budgetForm(null);
+  if (importing) h += `<div class="form${just === "form" ? " in" : ""}">
+    <div class="facts">in myIR, open student loan, then transactions, and download the .xlsx. the file has no balance in it, so type today's balance from myIR too. your past balance is rebuilt exactly and the loan then goes down by your usual repayment every fortnight.</div>
+    <div class="line"><input id="impFile" type="file" accept=".xlsx" aria-label="myIR file"><input id="impBal" placeholder="balance today" inputmode="decimal" aria-label="Balance today"></div>
+    <div class="words"><button class="w on" data-act="importgo">import</button><button class="w d" data-act="cancel">cancel</button></div></div>`;
+  if (phonePanel && P) h += `<div class="form${just === "form" ? " in" : ""}">` + (P.away
+    ? `${qrSVG(P.away.qr)}<div class="facts"><div>point your phone's camera at the square.</div><div>keep it to yourself: anyone with the link can see your numbers.</div>
+        ${P.away.error ? `<div>the latest changes couldn't be sent: ${esc(P.away.error)}</div>` : ""}</div>
+       <div class="words"><button class="w on" data-act="awaycopy">copy link</button><button class="w d" data-act="cancel">close</button></div>`
+    : `<div class="facts"><div>see the same numbers on your phone, anywhere.</div></div>
+       <div class="words"><button class="w on" data-act="obopen" data-step="phone">set up my phone</button><button class="w d" data-act="cancel">close</button></div>`) + `</div>`;
+  return h;
+}
+
+// ---- first-run setup. Four words, one at a time: name, bank, crypto, phone. Then the number.
+const OB = HOSTED ? ["name", "bank"] : ["name", "bank", "crypto", "phone"];
+const obW = (act, label, on) => `<button class="w ${on ? (act.startsWith("open:") ? "d" : "on") : "d"}" data-act="ob" data-do="${act}">${label}</button>`;
+const obIn = (id, label, secret) => `<div class="line">${secret ? `<label for="${id}">${label}</label>` : ""}<input id="${id}" ${secret ? 'type="password"' : ""} aria-label="${label}" autocomplete="off" autocapitalize="${secret ? "off" : "words"}" autocorrect="off" spellcheck="false"></div>`;
+function obHTML() {
+  const paste = S && S.windows ? "ctrl+v" : "cmd+v", n = OB.indexOf(ob.step) + 1;
+  let h = `<div class="form ob in"><div class="count">${n && !ob.again ? `${n} of ${OB.length}` : "&nbsp;"}</div><div class="big">${ob.step}</div>`;
+  if (HOSTED) {
+    if (ob.step === "name") h += `<div class="facts"><div>what's your first name?</div></div>${obIn("ob-a", "first name")}<div class="words">${obW("hname", "next", 1)}</div>`;
+    if (ob.step === "bank") h += ob.waiting
+      ? `<div class="facts"><div>finish on Akahu's page, then tap the link there to come back.</div></div><div class="words">${obW("hconnect", "open it again", 1)}${obW("hcancel", session ? "cancel" : "start over")}</div>`
+      : `<div class="facts"><div>your balances come through Akahu, a New Zealand open finance service.</div>
+          <div>you pick your bank on Akahu's page and sign in there. this app never sees your bank password.</div>
+          <div>it can read balances and transactions. it can never move money.</div></div><div class="words">${obW("hconnect", "connect my bank", 1)}</div>`;
+    if (ob.step === "crypto") h += `<div class="facts"><div>crypto on Swyftx? in Swyftx, open your profile, then api keys, and create one that is read only. paste it here.</div>${ME && ME.swyftx ? "<div>one is already saved. leave this empty and press add to remove it.</div>" : ""}</div>${obIn("ob-a", "swyftx api key", 1)}<div class="words">${obW("hcrypto", "add", 1)}${obW("hclose", "close")}</div>`;
+    if (ob.step === "delete") h += `<div class="facts"><div>this removes your account and everything in it from our server, and ends this app's access to your bank. it can't be undone.</div></div><div class="words">${obW("hdelete", "delete everything", 1)}${obW("hclose", "keep it")}</div>`;
+    return h + (ob.msg ? `<div class="facts"><div>${esc(ob.msg)}</div></div>` : "") + `</div>`;
+  }
+  if (ob.note) h += `<div class="facts"><div>${esc(ob.note)}</div></div>`;
+  if (ob.step === "name") h += `<div class="facts"><div>what's your first name?</div></div>${obIn("ob-a", "first name")}<div class="words">${obW("name", "next", 1)}</div>`;
+  if (ob.step === "bank") h += `<div class="facts"><div>your balances come through Akahu, a New Zealand service. it can look at them. it can never move money.</div>
+      <div>1. make a free Akahu account and connect your bank. add Sharesies, Wise or your KiwiSaver there too if you use them. ${obW("open:akahu", "open Akahu", 1)}</div>
+      <div>2. on Akahu's developers page, create a personal app (any name). it gives you two tokens. ${obW("open:akahu-tokens", "open that page", 1)}</div>
+      <div>3. copy each token and paste it here (${paste}).</div></div>
+    ${obIn("ob-a", "app id token", 1)}${obIn("ob-b", "user access token", 1)}<div class="words">${obW("bank", "connect", 1)}${obW("skip", "later")}</div>`;
+  if (ob.step === "crypto") h += `<div class="facts"><div>crypto on Swyftx? in Swyftx, open your profile, then api keys, and create one that is read only. paste it here. ${obW("open:swyftx", "open Swyftx", 1)}</div>
+      <div>if you don't use Swyftx, skip this.</div></div>${obIn("ob-a", "swyftx api key", 1)}<div class="words">${obW("crypto", "add", 1)}${obW("skip", "skip")}</div>`;
+  if (ob.step === "phone") {
+    if (ob.qr) h += `${qrSVG(ob.qr)}<div class="facts"><div>point your phone's camera at the square and open the link.</div><div>keep it to yourself: anyone with the link can see your numbers.</div></div><div class="words">${obW("finish", "done", 1)}</div>`;
+    else if (ob.running) h += `<div class="facts">${(ob.lines.length ? ob.lines : ["starting"]).map((l, i, a) => `<div>${esc(l)}${i === a.length - 1 ? "…" : ""}</div>`).join("")}</div>`;
+    else h += `<div class="facts"><div>the same numbers on your phone, anywhere, kept up to date even when this computer is off. it needs a free GitHub account.</div>
+        ${ob.lines && ob.lines.length ? ob.lines.map(l => `<div>${esc(l)}</div>`).join("") : ""}
+        <div>1. sign in to GitHub, or sign up. on the page that opens, set expiration to "no expiration", scroll to the bottom, press generate token, and copy it. ${obW("open:github", "open GitHub", 1)}</div>
+        <div>2. paste it here (${paste}).</div></div>${obIn("ob-a", "github token", 1)}<div class="words">${obW("phone", ob.failed ? "try again" : "set up my phone", 1)}${obW("finish", ob.again ? "close" : "skip")}</div>`;
+  }
+  if (ob.msg) h += `<div class="facts"><div>${esc(ob.msg)}</div></div>`;
+  return h + `</div>`;
+}
+function obDraw() {
+  document.documentElement.classList.add("ob"); const st = $("#stage"); st.classList.add("opened"); st.innerHTML = obHTML();
+  const f = $("#ob-a"); if (f) f.focus({ preventScroll: true });
+}
+function obGo(step, note) { ob = { step, note: note || "", msg: "", lines: [], again: ob && ob.again }; obDraw(); }
+async function obFinish() {
+  if (!HOSTED) { try { await api("/api/setup", { done: true }); } catch (e) {} }
+  ob = null; document.documentElement.classList.remove("ob"); $("#stage").classList.remove("opened"); await load();
+  let n = 0; const t = setInterval(async () => { if (ob || ++n > 40) return clearInterval(t); await load(); if (!S.syncing) clearInterval(t); }, 3000);   // the first sync is still coming in
+}
+async function obPoll() {
+  if (!ob || ob.step !== "phone" || !ob.running) return;
+  let r; try { r = await api("/api/setup/phone"); } catch (e) { return setTimeout(obPoll, 1500); }
+  ob.lines = r.lines || [];
+  if (r.done) { ob.running = false; ob.failed = !r.ok; if (r.ok && r.phone && r.phone.away) ob.qr = r.phone.away.qr; }
+  obDraw(); if (ob.running) setTimeout(obPoll, 1000);
+}
+async function obAct(what) {
+  if (!ob || ob.busy) return;
+  const a = ($("#ob-a") || {}).value || "", b = ($("#ob-b") || {}).value || "";
+  if (what === "hname") { if (!a.trim()) { ob.msg = "type your first name"; return obDraw(); } const name = a.trim().slice(0, 24); ob = { hosted: true }; obGo("bank"); ob.name = name; return; }
+  if (what === "hconnect") return startLogin(ob.name || (ME && ME.name) || "");
+  if (what === "hcancel") { keep.set("jm-login", null); clearTimeout(loginTimer); if (session) return obAct("hclose"); ob = {}; return obGo("name"); }
+  if (what === "hclose") { ob = null; document.documentElement.classList.remove("ob"); $("#stage").classList.remove("opened"); return load(); }
+  if (what === "hdelete") { ob.busy = true; return signOut(true); }
+  if (what === "hcrypto") { ob.busy = true; let r; try { r = await api("/api/account/swyftx", { key: a.trim() }); } catch (e) { r = { error: "that didn't go through. try again" }; }
+    ob.busy = false; if (r.ok) return obAct("hclose"); ob.msg = r.error || ""; return obDraw(); }
+  if (what.startsWith("open:")) { try { await api("/api/open", { page: what.slice(5) }); } catch (e) {} return; }
+  if (what === "finish") return obFinish();
+  if (what === "skip") return ob.again && ob.step === "crypto" ? obFinish() : obGo(OB[OB.indexOf(ob.step) + 1]);
+  ob.busy = true; let r = null;
+  try {
+    if (what === "name") { r = await api("/api/setup", { owner: a }); if (r.ok) { document.title = r.name; ob.busy = false; return obGo("bank"); } }
+    if (what === "bank") { ob.msg = "checking with Akahu…"; obDraw(); $("#ob-a").value = a; $("#ob-b").value = b; r = await api("/api/setup/akahu", { app_token: a, user_token: b });
+      if (r.ok) { ob.busy = false; return obGo("crypto", r.banks.length ? "connected: " + r.banks.map(x => `${x.name} (${x.count})`).join(", ") : r.checked ? "the tokens work, but nothing is connected in Akahu yet. connect your bank there and it will appear here" : "saved"); } }
+    if (what === "crypto") { r = await api("/api/setup/swyftx", { key: a }); if (r.ok) { ob.busy = false; return ob.again ? obFinish() : obGo("phone", "Swyftx added"); } }
+    if (what === "phone") { if (!a.trim() && !ob.failed) r = { error: "paste the token first" }; else { await api("/api/setup/phone", { token: a.trim() }); ob.busy = false; ob.running = true; ob.lines = []; ob.msg = ""; obDraw(); return obPoll(); } }
+  } catch (e) { r = { error: "that didn't go through. try again" }; }
+  ob.busy = false; ob.msg = (r && r.error) || ""; obDraw();
+}
+// Hosted: "connect" opens Akahu's page in the browser. When the person comes back, this page asks the server
+// for its session, proving it's the one that started by showing the secret it made at the start.
+// That page hands a one-time code back to whoever was on it. Without the code there's no session, so a
+// link someone else started can't be used to get into your account.
+let loginTimer = null;
+function takeCode(url) { const m = /[#?&]c=([\w-]+)/.exec(url || ""); if (m) keep.set("jm-login-code", m[1]); return !!m; }
+if (HOSTED && takeCode(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+async function startLogin(name) {
+  const bytes = crypto.getRandomValues(new Uint8Array(32)), v = [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
+  const id = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)))].map(b => b.toString(16).padStart(2, "0")).join("");
+  keep.set("jm-login", v); keep.set("jm-login-code", null); keep.set("jm-login-at", String(Date.now()));
+  const url = `${SERVER || location.origin}/auth/start?login=${id}&name=${encodeURIComponent(name || "")}&web=${NATIVE ? 0 : 1}`;
+  if (!NATIVE) { location.href = url; return; }
+  const B = plugin("Browser"); if (B) await B.open({ url }); else window.open(url, "_system");
+  ob = { step: "bank", waiting: true, name, note: "", msg: "", lines: [] }; obDraw(); pollLogin(true);
+}
+async function pollLogin(loop) {
+  const v = keep.get("jm-login"); if (!v) return false;
+  clearTimeout(loginTimer);
+  let r; try { r = await hostedApi("/auth/poll", { v, c: keep.get("jm-login-code") || "" }); } catch (e) { r = { pending: true }; }
+  if (r.session) {
+    session = r.session; keep.set("jm-session", session); keep.set("jm-login", null); keep.set("jm-login-code", null);
+    const B = plugin("Browser"); if (B) { try { await B.close(); } catch (e) {} }
+    ob = null; document.documentElement.classList.remove("ob"); $("#stage").classList.remove("opened"); X = null; await load(); return true;
+  }
+  const stale = r.unknown && (!loop || Date.now() - (+keep.get("jm-login-at") || 0) > 10 * 60000);     // never started, or abandoned
+  if (r.error || stale) { keep.set("jm-login", null); if (stale && !session) { ob = {}; obGo("name"); return true; } if (!session) { ob = { step: "bank", name: (ob && ob.name) || "", note: "", lines: [], msg: r.error || "" }; obDraw(); } else if (r.error) { note = esc(r.error); paint(); } return false; }
+  if (loop) loginTimer = setTimeout(() => pollLogin(true), 1500);
+  return false;
+}
+async function signOut(forget) {
+  try { await hostedApi(forget ? "/api/account/delete" : "/api/account/signout", {}); } catch (e) {}
+  session = null; ME = null; X = null; keep.set("jm-session", null); open.clear(); story.clear(); focus = "nw"; ob = null; load();
+}
+function obHosted(step) { ob = { again: true }; adding = importing = false; obGo(step); window.scrollTo(0, 0); }
+
+async function obOpen(step) { try { await api("/api/setup", {}); } catch (e) {} ob = { again: true }; adding = importing = phonePanel = false; obGo(step); window.scrollTo(0, 0); }
+
+function qrSVG(rows) {   // always black on white, with a quiet margin, so a camera can read it in either theme
+  if (!rows) return ""; const n = rows.length, q = 4; let d = "";
+  rows.forEach((r, y) => { for (let x = 0; x < n; x++) if (r[x] === "1") { let w = 1; while (r[x + w] === "1") w++; d += `M${x + q},${y + q}h${w}v1h-${w}z`; x += w - 1; } });
+  return `<svg class="qr" viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" shape-rendering="crispEdges" role="img" aria-label="Code to open this on your phone"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+
+// ---- phone: the screen is one number, the rows that lead to it, and the rows inside it
+function drawMobile() {
+  if (!N[focus]) focus = "nw";
+  const n = N[focus], st = $("#stage"), isRoot = n.kind === "root";
+  const base = isRoot && !open.has("nw") && !story.has("nw") && !adding && !importing;
+  st.classList.toggle("opened", !base);
+  const row = (k, cls) => `<div class="row ${cls}${k.id === "b" ? " week" : ""}" data-id="${esc(k.id)}" role="button" tabindex="0" aria-label="${esc(k.name)}"><span class="val"></span><span class="name">${esc(k.name)}</span>${flowing(k) ? `<span class="aside"></span>` : ""}</div>`;
+  const anc = []; for (let p = n.parent; p; p = p.parent) anc.unshift(p);
+  const kids = isRoot && !open.has("nw") ? [] : n.kids;
+  st.innerHTML = `<div class="screen${just === "screen" ? " in" : ""}">` + anc.map(a => row(a, "up")).join("") +
+    (base ? "" : `<div class="head"><span class="name">${esc(n.name)}</span>${flowing(n) ? `<span class="aside" data-of="${esc(n.id)}"></span>` : ""}<span class="fill"></span><button class="spb" data-act="story" data-id="${esc(n.id)}" aria-label="History and facts">${(flowing(n) ? flowSpark(n, 96, 20) : spark(n, 96, 20)) || "—"}</button></div>`) +
+    `<div class="row root" data-id="${esc(n.id)}" role="button" tabindex="0" aria-label="${esc(n.name)}"><button class="unit w" data-act="lens" aria-label="Change what the numbers show"></button><span class="val"></span></div>` +
+    (story.has(n.id) ? storyHTML(n) : "") +
+    (kids.length ? `<div class="kids${just === "kids" ? " in" : ""}">${kids.map(k => row(k, "")).join("")}</div>` : "") + forms() + `</div>`;
+}
+function fit() {   // on its own the number is as large as the window. once it's opened, it makes room for its parts
+  const r = $("#stage .row.root"); if (!r) return; const num = r.querySelector(".num"), unit = r.querySelector(".unit"); if (!num) return;
+  const n = N[r.dataset.id], alone = !$("#stage").classList.contains("opened"), i = cur();
+  r.style.fontSize = "100px"; num.style.fontWeight = ""; ink(r.querySelector(".val"), n, i, 100);
+  const w = num.offsetWidth || 1, room = r.clientWidth - unit.offsetWidth - (MOBILE ? -2 : 8);
+  let size = room / w * 100;
+  size = MOBILE ? Math.min(size, innerHeight * .2, 190) : alone ? Math.min(size, innerHeight * .62) : Math.min((r.clientWidth - unit.offsetWidth - 210) / w * 100, Math.max(72, Math.min(168, innerWidth * .12)));
+  r.style.fontSize = Math.max(30, size).toFixed(1) + "px"; ink(r.querySelector(".val"), n, i, size);
+}
+
+function draw() {
+  build();
+  const st = $("#stage"), was = just ? places() : null, focusId = document.activeElement && document.activeElement.closest ? document.activeElement.closest(".row")?.dataset.id : null;
+  if (MOBILE) drawMobile();
+  else {
+    st.classList.toggle("opened", open.has("nw") || story.has("nw") || adding || importing || phonePanel);
+    st.innerHTML = rowHTML(N.nw) + forms();
+  }
+  const moved = just; just = null; hugAll();
+  charts = $$("[data-chart]", st).map(el => (flowing(N[el.dataset.chart]) ? flowChart : drawChart)(el, N[el.dataset.chart])).filter(Boolean);
+  if (focusId && !MOBILE) { const r = st.querySelector(`.row[data-id="${CSS.escape(focusId)}"]`); if (r) r.focus({ preventScroll: true }); }
+  paint(); if (moved && moved !== "form") travel(was);
+}
+
+// Only the numbers change when you move through time or try a what-if, so only they are repainted.
+function paint() {
+  if (!X) return;
+  const i = cur(), L = last();
+  $$("#stage .row").forEach(r => { const n = N[r.dataset.id]; if (!n) return; const big = r.classList.contains("root"); r.querySelector(".val").innerHTML = valHTML(n, big); if (big) r.querySelector(".unit").textContent = LENS[lens][0]; });
+  toScale(); fit();
+  $$("#stage .aside").forEach(a => { const n = N[a.dataset.of || a.closest(".row").dataset.id]; a.textContent = aside(n, i); });
+  // status: silent unless something is different from the plain view
+  const lines = [];
+  if (S.demo) lines.push("demo data");
+  else if (!S.configured && !CLOUD && !HOSTED) lines.push(`not connected yet <button class="w d" data-act="obopen">connect your accounts</button>`);
+  if (CLOUD && MOBILE && !hinted && !(navigator.standalone || matchMedia("(display-mode: standalone)").matches))
+    lines.push(`to keep this on your phone: ${/iphone|ipad|ipod/i.test(navigator.userAgent) ? "tap share, then add to home screen" : "open the browser menu, then add to home screen"} <button class="w d" data-act="hintok">ok</button>`);
+  if (HOSTED && ME && ME.reconnect) lines.push(`your bank needs connecting again <button class="w d" data-act="hreconnect">reconnect</button>`);
+  else if (HOSTED && X.leaves.some(l => l.status === "INACTIVE")) lines.push(`one of your accounts has stopped updating <button class="w d" data-act="hreconnect">reconnect</button>`);
+  if (S.last_error && !(HOSTED && ME && ME.reconnect)) lines.push("the last sync had a problem: " + esc(CLOUD || HOSTED ? S.last_error.replace(/ ?\((check|the key)[^)]*\)/, "") : S.last_error));
+  if (CLOUD && S.last_sync && Date.now() - new Date(S.last_sync).getTime() > 45 * 6e4) lines.push("last updated " + ago(S.last_sync));
+  if (busy) lines.push(esc(busy));
+  if (note) lines.push(note + ` <button class="w d" data-act="ok">ok</button>`);
+  if (i > L) lines.push(`${shortDate(X.dates[i])}, ${fromNow(i)} from now, at this rate <button class="w d" data-act="today">back to today</button>`);
+  else if (i !== L) lines.push(`${shortDate(X.dates[i])}${isEst(N.nw, i) ? ", estimated" : ""} <button class="w d" data-act="today">back to today</button>`);
+  if (Object.values(F).some(f => f !== 1)) lines.push(`what if <button class="w d" data-act="undoall">undo</button>`);
+  if (lens === 4) { const g = gain(N.nw, gainFrom(i), i); lines.push(`${g ? "gain or loss from prices since " + shortDate(X.dates[g.from]) : "no prices recorded yet. they build up a day at a time"} <button class="w d" data-act="dollars">back to dollars</button>`); }
+  else if (lens) lines.push(`${LENS[lens][1]}${N.b && (lens === 2 || lens === 3) && (open.has("b") || (MOBILE && flowing(N[focus] || N.nw))) ? `. in the budget, what was spent in ${lens === 2 ? "30 days" : "a year"}` : ""} <button class="w d" data-act="dollars">back to dollars</button>`);
+  $("#status").innerHTML = lines.length ? `<div>${lines.map(l => `<span class="l">${l}</span>`).join("")}</div>` : "";
+  // the line of time
+  const tm = $("#time"); tm.style.display = end() > 0 ? "" : "none";
+  if (end() > 0) {
+    const f = posOf(i), td = $("#tdate"), y = land(i);
+    $("#tick").style.left = `calc(${(f * 100).toFixed(3)}% - ${f > .999 ? 1 : 0}px)`; $("#tick").style.height = (y + 12).toFixed(1) + "px"; td.style.bottom = (y + 16).toFixed(1) + "px"; $("#now").style.left = (posOf(L) * 100).toFixed(3) + "%";
+    td.style.display = (i !== L || tHover) ? "block" : "none"; td.textContent = i === L ? "today" : shortDate(X.dates[i]);
+    const w = td.offsetWidth || 90, x = Math.min(window.innerWidth - w - 8, Math.max(8, f * window.innerWidth - w / 2)); td.style.left = x + "px";
+  }
+  const want = asOf !== null && asOf > L ? asOf : null;   // a chart reaches as far ahead as you're looking
+  if (want !== chartTo && !holdCharts) { chartTo = want; const st = $("#stage"); charts = $$("[data-chart]", st).map(el => (flowing(N[el.dataset.chart]) ? flowChart : drawChart)(el, N[el.dataset.chart])).filter(Boolean); }
+  charts.forEach(c => c.mark(i));
+}
+
+// At rest it's a line. Touch it and it rises into the history of the number you're looking at: filled with ink as far
+// as the day you're on, an outline after that, and dashes for the future. It's there to steer by, so the past and the
+// future each get their own share of the height. Returns how high the line is at a day, in pixels.
+let landOf = null;
+function land(i) {
+  const n = (MOBILE && N[focus] && !flowing(N[focus]) && N[focus]) || N.nw, L = last(), tm = $("#time"), up = tHover || i !== L; tm.classList.toggle("up", up); tm.classList.toggle("held", up && !tHover);
+  document.documentElement.classList.toggle("timing", up);
+  const key = X.dates.length + n.id + X.dates[L] + n.name + JSON.stringify(F) + (landOf && landOf.x === X ? "" : Math.random());
+  if (!landOf || landOf.key !== key) {
+    const vs = X.dates.map((_, k) => val(n, k, true)), past = vs.slice(0, L + 1), lo = Math.min(...past), hi = Math.max(...past), y0 = v => hi - lo < 1 ? 34 : 8 + (v - lo) / (hi - lo) * 48;
+    const t = y0(vs[L]), ahead = vs.slice(L + 1).map(v => v - vs[L]), most = Math.max(1, ...ahead.map(Math.abs)), ys = vs.map((v, k) => k <= L ? y0(v) : t + (v - vs[L]) / most * (v > vs[L] ? 97 - t : t - 3));
+    const pt = k => `${(posOf(k) * 1000).toFixed(1)},${(100 - ys[k]).toFixed(1)}`, P = [], A = []; for (let k = 0; k <= L; k++) P.push(pt(k)); for (let k = L; k <= end(); k++) A.push(pt(k));
+    if (L === 0) P.unshift("0," + (100 - ys[0]).toFixed(1));
+    $("#ink path").setAttribute("d", `M0,101L${P.join("L")}L${PAST_W * 1000},101Z`); const [a, b] = $$("#edge path"); a.setAttribute("d", "M" + P.join("L")); b.setAttribute("d", "M" + A.join("L"));
+    landOf = { key, ys, x: X };
+  }
+  $("#ink").style.clipPath = `inset(0 ${((1 - Math.min(posOf(i), PAST_W)) * 100).toFixed(3)}% 0 0)`;
+  return up ? landOf.ys[i] / 100 * $("#ink").clientHeight * (tHover ? 1 : .5) : 0;
+}
+
+function drawChart(el, n) {
+  const idx = thin(rangeIdx(true), 600); if (idx.length < 2) { el.textContent = "no history yet. it builds up a day at a time, or use rebuild past year."; return null; }
+  const W = Math.max(200, el.clientWidth), H = MOBILE ? 190 : 230, vs = idx.map(i => val(n, i, false));
+  let lo = Math.min(...vs), hi = Math.max(...vs); if (hi - lo < 1) { hi += 1; lo -= 1; }
+  const t0 = T[idx[0]], t1 = T[idx[idx.length - 1]], x = i => (T[i] - t0) / (t1 - t0 || 1) * W, y = v => 30 + (hi - v) / (hi - lo) * (H - 36);
+  let solid = "", dash = "";
+  let prev = null;   // one continuous stroke per stretch, so the dashes run evenly
+  for (let k = 1; k < idx.length; k++) {
+    const e = isEst(n, idx[k - 1]), seg = (e === prev ? "" : `M${x(idx[k - 1]).toFixed(1)},${y(vs[k - 1]).toFixed(1)}`) + `L${x(idx[k]).toFixed(1)},${y(vs[k]).toFixed(1)}`;
+    if (e) dash += seg; else solid += seg; prev = e;
+  }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="History of ${esc(n.name)}">
+    ${lo < 0 && hi > 0 ? `<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-width="1" stroke-dasharray="1 5"/>` : ""}
+    <path d="${dash}" fill="none" stroke="currentColor" stroke-width="1.25" stroke-dasharray="5 4" stroke-linejoin="round"/><path d="${solid}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    <line class="xh" y1="0" y2="${H}" stroke="currentColor" stroke-width="1" style="display:none"/><text class="xt" y="14" style="display:none"></text>
+    <rect width="${W}" height="${H}" fill="transparent"/></svg>`;
+  const svg = el.querySelector("svg"), xh = el.querySelector(".xh"), xt = el.querySelector(".xt");
+  const at = e => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W; let b = idx[0], bd = 1e12; for (const i of idx) { const d = Math.abs(x(i) - px); if (d < bd) { bd = d; b = i; } } return b; };
+  let t0x = 0, scrub = false;
+  const touchSet = e => { if (!scrub && Math.abs(e.clientX - t0x) < 8) return; scrub = true; const i = at(e); asOf = i === last() ? null : i; peek = null; paint(); };
+  svg.addEventListener("pointerdown", e => { t0x = e.clientX; scrub = false; holdCharts = true; });
+  const letGo = () => { if (holdCharts) { holdCharts = false; paint(); } };
+  svg.addEventListener("pointerup", letGo); svg.addEventListener("pointercancel", letGo);
+  svg.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return touchSet(e); peek = at(e); paint(); });
+  svg.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse") return letGo(); holdCharts = false; peek = null; paint(); });
+  svg.addEventListener("click", e => { e.stopPropagation(); const i = at(e); asOf = i === last() ? null : i; peek = null; paint(); });
+  return { mark(i) {
+    const show = i !== last() && T[i] >= t0 && T[i] <= t1;
+    xh.style.display = xt.style.display = show ? "" : "none"; if (!show) return;
+    const px = x(i); xh.setAttribute("x1", px); xh.setAttribute("x2", px);
+    xt.textContent = `${shortDate(X.dates[i])}  ${isEst(n, i) ? "~" : ""}${fmt(val(n, i, false))}`;
+    const right = px > W * .6; xt.setAttribute("x", px + (right ? -6 : 6)); xt.setAttribute("text-anchor", right ? "end" : "start");
+  } };
+}
+
+// ---------------------------------------------------------------- the budget
+// It mirrors net worth. Net worth is what you own less what you owe. "a week" is what comes in less what goes out.
+// The same rules draw it. Solid is money you still have, so each part starts the week in ink and goes hollow from the
+// right as it's spent. Going over leaves it all hollow. Weeks start on Monday, and monthly bills run by the month.
+const PW = { weekly: 1, fortnightly: .5, monthly: 12 / 52 };
+const flowing = n => n.kind === "flow" || n.kind === "line";
+const parts = n => n.kids.filter(k => k.id !== "b" && k.id !== "b:0");      // the week isn't part of net worth, and unplanned spending isn't part of the plan
+function buildBudget(root) {
+  const b = X.budget; if (!b) return;
+  const mk = (id, name, kind, extra) => Object.assign({ id, name, kind, kids: [] }, extra), spent = l => Object.keys(l.days).length > 0;
+  const lines = way => b.lines.filter(l => l.dir === way && (showEmpty || l.amount || spent(l))).map(l => mk("b:" + l.id, l.name, "line", { line: l })).sort((x, y) => y.line.week - x.line.week);
+  const week = mk("b", "a week", "flow"), i = lines("in"), o = lines("out");
+  if (i.length) week.kids.push(mk("b:in", "comes in", "flow", { kids: i }));
+  if (spent(b.other)) o.push(mk("b:0", "not in the budget", "line", { line: Object.assign(b.other, { other: true, dir: "out", amount: 0, week: 0, every: "weekly" }) }));
+  if (o.length) week.kids.push(mk("b:out", "goes out", "flow", { kids: o }));
+  if (week.kids.length || b.lines.length) root.kids.push(week);
+}
+// The stretch a line runs over: Monday to Sunday, two of those, or a calendar month. "to" is the day after it ends.
+function span(every, t) {
+  const d = new Date(t), y = d.getFullYear(), m = d.getMonth();
+  if (every === "monthly") return [new Date(y, m, 1).getTime(), new Date(y, m + 1, 1).getTime()];
+  let mon = d.getDate() - (d.getDay() + 6) % 7;
+  if (every === "fortnightly" && Math.round((new Date(y, m, mon).getTime() - new Date(2024, 0, 1).getTime()) / DAY / 7) % 2) mon -= 7;
+  return [new Date(y, m, mon).getTime(), new Date(y, m, mon + (every === "fortnightly" ? 14 : 7)).getTime()];
+}
+const stretch = { weekly: "week", fortnightly: "fortnight", monthly: "month" };
+function sumDays(days, a, z) { let s = 0; const from = isoOf(a), to = isoOf(z); for (const d in days) if (d >= from && d < to) s += days[d]; return s; }
+const readFrom = () => X.budget && X.budget.from ? dayOf(X.budget.from).getTime() : null;      // the first day spending is known for
+function spentAt(l, i) {        // so far in the stretch the day falls in, or null if it isn't known
+  const from = readFrom(); if (from === null || i > last() || T[i] < from) return null;
+  const [a] = span(l.every, T[i]); return sumDays(l.days, a, T[i] + DAY + 36e5);
+}
+const planOf = l => l.amount * (F["b:" + l.id] ?? 1);
+function leftAt(n, i) {         // what's left: { left, plan }, or null if spending isn't known
+  if (n.kind === "line") { const s = spentAt(n.line, i); return s === null || n.line.dir === "in" || n.line.other ? null : { left: planOf(n.line) - s, plan: planOf(n.line) }; }
+  if (n.id !== "b:out") return null;
+  let left = 0, plan = 0, known = false;
+  n.kids.forEach(k => { if (k.line.other) { left -= spentAt(k.line, i) || 0; return; } const r = leftAt(k, i); if (!r) return; known = true; plan += r.plan * PW[k.line.every]; left += r.left * PW[k.line.every]; });
+  return known ? { left, plan } : null;
+}
+const inkOf = (n, i) => { const r = leftAt(n, i); return r ? (r.plan > 0 ? Math.max(0, Math.min(1, r.left / r.plan)) : 0) : 0; };
+function spentIn(n, i, days) {  // what went through in the last so many days
+  if (n.kind === "flow") return n.kids.reduce((s, k) => { const v = spentIn(k, i, days); return s === null || v === null ? null : s + v; }, 0);
+  const from = readFrom(); if (from === null || i > last() || from > T[i] - (days - 14) * DAY) return null;
+  return sumDays(n.line.days, T[i] - (days - 1) * DAY + 2 * 36e5, T[i] + DAY + 36e5);
+}
+function flowText(n, i, wi) {
+  if (lens === 4 || (lens > 1 && n.id === "b")) return "—";
+  if (lens > 1) { const v = spentIn(n, i, lens === 2 ? 30 : 365); return v === null ? "—" : fmt(v); }
+  if (n.id === "b:0" && lens === 0) { const s = spentAt(n.line, i); return s === null ? "—" : fmt(s); }
+  const v = val(n, i, wi), all = N["b:in"] ? val(N["b:in"], i, wi) : 0;
+  if (lens === 1) return n.id === "b:0" || !all ? "—" : (v / all * 100).toFixed(1) + "%";
+  return n.id === "b" ? signed(v) || "0" : fmt(v);
+}
+function flowSize(n, i) { if (lens === 2 || lens === 3) return Math.abs(spentIn(n, i, lens === 2 ? 30 : 365) || 0); return n.id === "b:0" ? Math.abs(spentAt(n.line, i) || 0) : Math.abs(val(n, i, true)); }
+function flowScale(i) {         // dollars a week have a scale of their own
+  const all = MOBILE && N[focus] && flowing(N[focus]) ? (N[focus].kids.length ? N[focus].kids : [N[focus]]) : N.b.kids;
+  return Math.max(1, ...all.map(k => lens === 2 || lens === 3 ? flowSize(k, i) : Math.abs(val(k, i, false))));
+}
+function aside(n, i) {          // the few words after a name
+  if (n.id === "b:0") return "this week";
+  const r = leftAt(n, i); if (!r || lens > 1) return "";
+  const when = n.kind === "line" && n.line.every !== "weekly" ? " this " + stretch[n.line.every] : n.kind === "flow" ? " this week" : "";
+  return (Math.abs(r.left) < .5 ? "all spent" : fmt(Math.abs(r.left)) + (r.left < 0 ? " over" : " left")) + when;
+}
+// Each stretch in turn, oldest first: { a, z, spent }. Only whole ones that spending is known for, then the one we're in.
+function stretches(n, days) {
+  const from = readFrom(); if (from === null) return [];
+  const every = n.kind === "line" ? n.line.every : "weekly", L = last(), start = Math.max(days ? T[L] - days * DAY : 0, from), out = [];
+  const ls = n.kind === "line" ? [n.line] : n.kids.map(k => k.line);
+  let [a, z] = span(every, start); if (a < from) [a, z] = span(every, z + 36e5);
+  while (a <= T[L]) { let s = 0; ls.forEach(l => s += sumDays(l.days, a, z)); out.push({ a, z, spent: s }); [a, z] = span(every, z + 36e5); }
+  return out;
+}
+const flowOf = n => n.id === "b" ? N["b:out"] || n : n;       // the week's own history is what went out
+const planFor = n => n.kind === "line" ? n.line.amount : Math.abs(val(n, last(), false));
+function flowSpark(n, w, h) {
+  const m = flowOf(n), ss = stretches(m, 365).slice(-26), top = Math.max(1, planFor(m), ...ss.map(s => s.spent)), each = w / Math.max(ss.length, 12);
+  const d = ss.length ? ss.map((s, k) => { const v = Math.max(1, s.spent / top * h); return `M${(k * each).toFixed(1)},${h}v-${v.toFixed(1)}h${(each * .7).toFixed(1)}v${v.toFixed(1)}z`; }).join("") : `M0,${h - 1}h${w}v1h-${w}z`;
+  return `<span class="sp" title="History and facts"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg></span>`;
+}
+// The chart: a column for every week (or month), solid up to the plan and hollow above it.
+function flowChart(el, n) {
+  const m = flowOf(n), ss = stretches(m, range), plan = planFor(m);
+  if (!ss.length) { el.textContent = readFrom() === null ? "what you really spend shows here after the next sync." : "nothing yet. it builds up a week at a time."; return null; }
+  const W = Math.max(200, el.clientWidth), H = MOBILE ? 190 : 230, top = Math.max(1, plan * 1.08, ...ss.map(s => s.spent)), slot = Math.min(W / ss.length, 64), bar = slot > 6 ? slot - Math.min(6, slot * .25) : slot * .8;
+  const y = v => H - Math.max(0, v) / top * (H - 34), unit = m.kind === "line" ? stretch[m.line.every] : "week", way = m.id === "b:in" || (m.line && m.line.dir === "in") ? "in" : "out";
+  let solid = "", over = "";
+  ss.forEach((s, k) => { const x = (k * slot).toFixed(1), v = m.line && m.line.dir === "in" || !plan ? s.spent : Math.min(s.spent, plan);
+    if (v > 0) solid += `M${x},${H}V${y(v).toFixed(1)}h${bar.toFixed(1)}V${H}z`;
+    if (s.spent > v + .005) over += `M${(+x + .75).toFixed(1)},${y(v).toFixed(1)}V${(y(s.spent) + .75).toFixed(1)}h${(bar - 1.5).toFixed(1)}V${y(v).toFixed(1)}`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(m.name)}, ${unit} by ${unit}"><path d="${solid}" fill="currentColor"/><path d="${over}" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    ${plan ? `<line x1="0" x2="${W}" y1="${y(plan)}" y2="${y(plan)}" stroke="currentColor" stroke-width="1.25" stroke-dasharray="1 5"/>` : ""}<text class="xt" y="14"></text><rect width="${W}" height="${H}" fill="transparent"/></svg>`;
+  const svg = el.querySelector("svg"), xt = el.querySelector(".xt");
+  const at = e => { const r = svg.getBoundingClientRect(); return Math.max(0, Math.min(ss.length - 1, Math.floor((e.clientX - r.left) / r.width * W / slot))); };
+  const go = k => { let i = 0; const z = Math.min(ss[k].z - DAY / 2, T[last()] + 1); T.forEach((t, j) => { if (t <= z && j <= last()) i = j; }); return i; };
+  let x0 = 0, scrub = false; const letGo = () => { if (holdCharts) { holdCharts = false; paint(); } };
+  svg.addEventListener("pointerdown", e => { x0 = e.clientX; scrub = false; holdCharts = true; }); svg.addEventListener("pointerup", letGo); svg.addEventListener("pointercancel", letGo);
+  svg.addEventListener("pointermove", e => { if (e.pointerType === "mouse") { peek = go(at(e)); return paint(); } if (!scrub && Math.abs(e.clientX - x0) < 8) return; scrub = true; const i = go(at(e)); asOf = i === last() ? null : i; peek = null; paint(); });
+  svg.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse") return letGo(); holdCharts = false; peek = null; paint(); });
+  svg.addEventListener("click", e => { e.stopPropagation(); const i = go(at(e)); asOf = i === last() ? null : i; peek = null; paint(); });
+  return { mark(i) {
+    let k = ss.findIndex(s => T[i] >= s.a && T[i] < s.z); if (k < 0) { xt.style.display = "none"; return; }
+    const s = ss[k], mid = k * slot + bar / 2, right = mid > W * .6; xt.style.display = "";
+    xt.textContent = `${unit === "month" ? monthYear(isoOf(s.a)) : `${unit} of ${dayMonth(s.a)}`}, ${fmt(s.spent)} ${way === "in" ? "came in" : "spent"}`; xt.setAttribute("x", right ? k * slot + bar : k * slot); xt.setAttribute("text-anchor", right ? "end" : "start");
+  } };
+}
+const dayMonth = t => new Date(t).toLocaleDateString("en-NZ", { day: "numeric", month: "short" });
+
+function flowFacts(n) {
+  const L = last(), G = [], group = (title, rows, notes = []) => { rows = rows.filter(Boolean); notes = notes.filter(Boolean); if (rows.length || notes.length) G.push({ title, rows, notes }); };
+  const v = Math.abs(val(n, L, false)), into = N["b:in"] ? val(N["b:in"], L, false) : 0, out = N["b:out"], known = readFrom() !== null, l = n.line, other = l && l.other;
+  const usual = m => { const ss = stretches(m, 0).slice(0, -1).slice(-12); return ss.length ? { avg: ss.reduce((s, x) => s + x.spent, 0) / ss.length, ss } : null; };
+  if (n.id === "b") {
+    const kept = val(n, L, false), j = back(L, 182) ?? 0, weeks = (T[L] - T[j]) / DAY / 7;
+    group("the plan", [[signed(kept) || "0", "kept every week"], [signed(kept * 52 / 12) || "0", "a month"], [signed(kept * 52) || "0", "a year"], into ? [Math.round(kept / into * 100) + "%", "of what comes in"] : null]);
+    const real = [], u = out && usual(out); if (u) { real.push(["~" + fmt(u.avg), `really goes out in a week, against ${fmt(val(out, L, false))} planned`]); if (into) real.push(["~" + (signed(into - u.avg) || "0"), "is kept, going by that"]); }
+    if (weeks > 8) { const g = (val(N.nw, L, false) - val(N.nw, j, false)) / weeks; real.push(["~" + (signed(g) || "0"), `a week is what your net worth has moved by, over ${Math.round(weeks)} weeks`]); }
+    group("what really happens", real);
+    group("if you keep to it", [[365, "in a year"], [730, "in 2 years"], [5 * 365.25, "in 5 years"]].map(([d, t]) => ["~" + fmt(val(N.nw, L, false) + kept * d / 7), t]), ["your net worth today plus what's kept, before any change in prices"]);
+    if (!known) group("spending", [], [CLOUD ? "what you really spend shows here once your computer has read it" : "what you really spend shows here after the next sync"]);
+    return G;
+  }
+  const every = l ? l.every : "weekly", unit = stretch[every], r = leftAt(n, L), [, z] = span(every, T[L]), togo = Math.max(1, Math.round((z - T[L]) / DAY));
+  if (known && !(l && l.dir === "in") && n.id !== "b:in") {
+    const s = l ? spentAt(l, L) : r ? r.plan - r.left : 0;
+    group("this " + unit, [[fmt(s), "spent"], r ? [fmt(Math.abs(r.left)), r.left < -.5 ? "over" : `left, with ${togo === 1 ? "today" : togo + " days"} to go`] : null, r && r.left > 1 && togo > 1 && every === "weekly" ? [fmt(r.left / togo), "a day from here"] : null]);
+  }
+  const u = known ? usual(n) : null, plan = planFor(n);
+  if (u) {
+    const hi = u.ss.reduce((a, b) => b.spent > a.spent ? b : a), inside = u.ss.filter(s => s.spent <= plan + .5).length, way = l && l.dir === "in" || n.id === "b:in";
+    group("usually", [[fmt(u.avg), `a ${unit}, over the last ${u.ss.length}`], hi.spent >= 1 ? [fmt(hi.spent), `the most, ${unit === "month" ? "in" : "the week of"} <button class="w d" data-act="date" data-date="${isoOf(hi.z - DAY / 2)}">${unit === "month" ? monthYear(isoOf(hi.a)) : dayMonth(hi.a)}</button>`] : null,
+      plan && !way ? [`${inside} of ${u.ss.length}`, `${unit}s inside the budget`] : null]);
+  }
+  if (!other) group("the plan", [l && every !== "weekly" ? [fmt(l.amount, l.amount % 1 ? 2 : 0), `every ${unit}`] : null, [fmt(v, v < 100 && v % 1 ? 2 : 0), "a week"], [fmt(v * 52), "a year"], into && n.sign < 0 ? [Math.round(v / into * 100) + "%", "of what comes in"] : null], [l && l.note ? esc(l.note) : ""]);
+  if (l && l.payees.length) {
+    G.push({ title: other ? "where it went, in 3 months" : l.dir === "in" ? "where it came from, in 3 months" : "where it went, in 3 months", rows: l.payees.filter(p => Math.abs(p[1]) >= .5).slice(0, other ? 24 : 10).map(([p, t, k]) => [fmt(t), `${CLOUD ? esc(p) : `<button class="w d" data-act="payee" data-p="${esc(p)}">${esc(p)}</button>`}${k > 1 ? `, ${k} times` : ""}${sorting === p ? sorter(p, l) : ""}`]),
+      notes: [other && !CLOUD ? "press a name to say where it belongs. it will go there from then on" : ""].filter(Boolean) });
+  }
+  if (l) { const [a] = span(every, T[L]), now = X.budget.recent.filter(x => x[1] === l.id && x[0] >= isoOf(a)); if (now.length) group("so far this " + unit, now.slice(0, 14).map(x => [fmt(x[3], 2), `${esc(x[2])}, ${dayMonth(dayOf(x[0]))}`])); }
+  if (l && !other && known && !Object.keys(l.days).length) group("spending", [], [`nothing has been matched to this yet. ${CLOUD ? "" : "press edit and add the shop or person it's paid to, or look in not in the budget"}`]);
+  if (other && !CLOUD && X.budget.ignored.length) group("not spending", [], [X.budget.ignored.map(p => `<button class="w d" data-act="sortto" data-p="${esc(p)}" data-line="">${esc(p)}</button>`).join(", ") + ". press one to count it again"]);
+  return G;
+}
+function sorter(p, l) {        // where should this shop or person be counted?
+  const to = (id, name, on) => `<button class="w ${on ? "on" : "d"}" data-act="sortto" data-p="${esc(p)}" data-line="${id}">${esc(name)}</button>`;
+  return `<span class="words">${X.budget.lines.filter(b => b.dir === l.dir).map(b => to(b.id, b.name.toLowerCase(), b.id === l.id)).join("")}${to(-1, l.dir === "in" ? "not income" : "not spending")}</span>`;
+}
+function flowStory(n) {
+  const W = (act, label, extra = "", cls = "d") => `<button class="w ${cls}" data-act="${act}" ${extra}>${label}</button>`, l = n.line, acts = [];
+  if (!CLOUD && l && !l.other) acts.push(W("bedit", "edit", `data-id="${l.id}"`), deleting === n.id ? W("breally", "really delete", `data-id="${l.id}"`) : W("bdel", "delete", `data-id="${n.id}"`));
+  if (!CLOUD && !l) acts.push(W("badd", "add to the budget", `data-dir="${n.id === "b:in" ? "in" : "out"}"`));
+  if (affected(n)) acts.push(W("undo", "undo what if", `data-id="${esc(n.id)}"`));
+  return `<div class="story${just === n.id ? " in" : ""}" style="--d:${MOBILE ? 0 : Math.max(0, n.depth - 1)}">
+    <div class="chart" data-chart="${esc(n.id)}"></div>
+    <div class="words">${[[90, "3 months"], [365, "1 year"], [0, "all"]].map(([v, t]) => W("range", t, `data-v="${v}"`, range === v ? "on" : "d")).join("")}</div>
+    ${factsHTML(n)}
+    ${acts.length ? `<div class="words">${acts.join("")}</div>` : ""}
+    ${l && editing === n.id ? budgetForm(l) : ""}
+  </div>`;
+}
+function budgetForm(l) {
+  const sel = (id, opts, cur, label) => `<select id="${id}" aria-label="${label}">${opts.map(([v, t]) => `<option value="${v}"${v === cur ? " selected" : ""}>${t}</option>`).join("")}</select>`, way = l ? l.dir : adding === "in" ? "in" : "out";
+  const starts = way === "in" ? [["pay", "weekly"]] : [["rent", "weekly"], ["groceries", "weekly"], ["eating out", "weekly"], ["power", "monthly"], ["wifi", "monthly"], ["gym", "weekly"], ["subscriptions", "monthly"], ["petrol", "weekly"]];
+  const have = new Set(((X.budget && X.budget.lines) || []).map(b => b.name.toLowerCase().trim()));
+  return `<div class="form${just === "form" ? " in" : ""}">
+    <div class="say">${sel("bEvery", [["weekly", "every week"], ["fortnightly", "every fortnight"], ["monthly", "every month"]], l ? l.every : "weekly", "How often")} <input id="bAmount" placeholder="how much" inputmode="decimal" aria-label="Amount" value="${l ? l.amount : ""}">
+      ${sel("bDir", [["out", "goes out for"], ["in", "comes in from"]], way, "In or out")} <span class="nb"><input id="bName" placeholder="something" autocapitalize="off" aria-label="Name" value="${esc(l ? l.name : "")}">.</span>
+      ${l || adding ? `it's <span id="bPaid">${way === "in" ? "paid by" : "paid to"}</span> <span class="nb"><input id="bWords" placeholder="${way === "in" ? "who pays you" : "any shops or people"}" autocapitalize="off" aria-label="Shops or people, with commas between" value="${esc(l ? l.words : "")}">.</span>` : ""}</div>
+    ${l ? "" : `<div class="words">${starts.filter(p => !have.has(p[0])).map(p => `<button class="w d" data-act="bstart" data-p='${JSON.stringify(p)}'>${p[0]}</button>`).join("")}</div>`}
+    <div class="facts"><div>the last part is optional. common shops are recognised already, and you can sort the rest as they turn up.</div></div>
+    <div class="words"><button class="w on" data-act="save">save</button><button class="w d" data-act="cancel">cancel</button></div>
+  </div>`;
+}
+function startBudget(way) {
+  if (MOBILE) { focus = X.budget ? "b" : "nw"; open.add("nw"); } else { open.add("nw"); if (N.b) open.add("b"); }
+  adding = way === "in" || (way !== "out" && !(X.budget && X.budget.lines.some(l => l.dir === "in"))) ? "in" : "out"; importing = false; editing = null; phonePanel = false; just = "form"; draw();
+  const f = $("#bAmount"); if (f) { f.focus({ preventScroll: true }); f.closest(".form").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+}
+async function saveBudget() {
+  const body = { name: $("#bName").value.trim(), dir: $("#bDir").value, amount: Math.abs(parseNum($("#bAmount").value)), every: $("#bEvery").value, words: $("#bWords").value.trim() };
+  if (!body.name || isNaN(body.amount)) { note = "it needs an amount and a name"; return paint(); }
+  const was = typeof editing === "string" ? X.budget.lines.find(l => "b:" + l.id === editing) : null; if (was) { body.id = was.id; body.note = was.note; }
+  const first = !X.budget; let r; try { r = await api("/api/budget", body); } catch (e) { r = { error: "that didn't save. try again" }; }
+  if (!r || r.ok === false || r.error) { note = esc((r && r.error) || "that didn't save. try again"); return paint(); }
+  adding = false; editing = null; note = ""; if (body.id) delete F["b:" + body.id]; await load();
+  if (!was) { const n = N["b:" + r.id] || N.b; if (n) { if (MOBILE) goTo("b"); else { [n.parent, n.parent && n.parent.parent, N.nw].forEach(p => p && open.add(p.id)); just = "b"; draw(); } } }
+  if (!r.read && !S.demo && (first || !X.budget.from)) doSync();      // the first line: go and read what's really been spent
+}
+async function budgetAct(a, d) {
+  if (a === "badd") return startBudget(d.dir);
+  if (a === "bstart") { const [nm, ev] = JSON.parse(d.p); $("#bName").value = nm; $("#bEvery").value = ev; hugAll(); return $("#bAmount").focus(); }
+  if (a === "bedit") { editing = editing === "b:" + d.id ? null : "b:" + d.id; adding = importing = phonePanel = false; just = "form"; draw(); const f = $("#bAmount"); if (f) f.closest(".form").scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+  if (a === "bdel") { deleting = d.id; return draw(); }
+  if (a === "breally") { deleting = null; story.delete("b:" + d.id); if (focus === "b:" + d.id) focus = "b"; await change(`/api/budget/${d.id}/delete`, {}); return load(); }
+  if (a === "payee") { sorting = sorting === d.p ? null : d.p; return draw(); }
+  if (a === "sortto") { sorting = null; await change("/api/budget/payee", { payee: d.p, line: d.line === "" ? null : +d.line }); return load(); }
+}
+
+// ---------------------------------------------------------------- facts: what's worth knowing about a number
+// Each fact is a figure and what it is. Facts that belong together sit together.
+function facts(n) {
+  if (flowing(n)) return flowFacts(n);
+  const L = last(), Sx = X.dates.slice(0, L + 1).map((_, i) => val(n, i, false)), now = Sx[L], own = val(N.own, L, false), G = [];
+  const D = iso => `<button class="w d" data-act="date" data-date="${iso}">${shortDate(iso)}</button>`;
+  const pct = v => own ? Math.round(v / own * 100) + "%" : "", rough = i => isEst(n, i) ? "~" : "", inOwn = under(n, "own") && n.id !== "own";
+  const group = (title, rows, notes = []) => { rows = rows.filter(Boolean); notes = notes.filter(Boolean); if (rows.length || notes.length) G.push({ title, rows, notes }); };
+  const l = n.kind === "leaf" ? n.leaf : null;
+
+  // what it is
+  let is = [], about = [];
+  if (l && l.currency && l.currency !== "NZD" && l.native !== null && l.native !== undefined) is.push([Number(l.native).toLocaleString("en-NZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), `held in ${esc(l.currency)}`], [Number(l.fx).toFixed(4), `NZ dollars for each ${esc(l.currency)}`]);
+  if (n.kind === "holding") {
+    if (n.h.amount) is.push([(+n.h.amount).toLocaleString("en-NZ", { maximumFractionDigits: 6 }), esc(n.h.code)]);
+    if (n.h.price) is.push([fmt(n.h.price, 2), "what one is worth"]);
+  }
+  if (inOwn && own) { const sib = n.parent.kids, top = sib.length > 1 && sib.every(k => val(k, L, false) <= now + .005); is.push([pct(now), `of what you own${top && n.kind === "cls" ? ", the largest part" : ""}`]); }
+  if (n.kind === "root") {
+    const owed = N.owe ? val(N.owe, L, false) : 0, ks = N["c:kiwisaver"] ? val(N["c:kiwisaver"], L, false) : 0;
+    if (owed > 0) is.push([(own / owed).toFixed(2), "owned for every 1 owed"]);
+    if (ks > 0) is.push([fmt(own - ks - (N["c:property"] ? val(N["c:property"], L, false) : 0)), "you could get at now"], [fmt(ks), "locked in KiwiSaver"]);
+  }
+  if (n.kind === "root" || n.id === "own") {
+    const things = []; (function walk(m) { if (m.kind === "leaf" && !m.kids.length) things.push(m); else if (m.kind === "holding") { if (m.h.code !== "NZD") things.push(m); } else m.kids.forEach(walk); })(N.own);
+    const t = things.sort((a, b) => val(b, L, false) - val(a, L, false))[0];
+    if (t && val(t, L, false) > 0) is.push([pct(val(t, L, false)), `is in one thing, ${esc(t.name.toLowerCase())}`]);
+  }
+  if (l) {
+    if (l.sched) is.push([(l.sched.amount < 0 ? "−" : "+") + fmt(Math.abs(l.sched.amount), 2), `every ${per[l.sched.every]}${l.sched.next ? ", next on " + shortDate(l.sched.next) : ""}`]);
+    if (l.payoff) is.push([monthYear(l.payoff), "paid off, at this rate"]);
+    about.push(l.source === "manual" ? `added by you${l.institution ? ", from " + esc(l.institution) : ""}` : `from ${esc(l.institution || "your bank")}`);
+    if (l.status === "GONE") about.push(`no longer connected since ${shortDate(l.updated)}, so it counts as nothing now. its past is kept`);
+    else if (l.updated) { const age = (Date.now() - Date.parse(l.updated)) / 864e5; about.push(`updated ${shortDate(l.updated)}${(l.source === "manual" && !l.sched && age > 90) || (l.source === "sync" && (age > 7 || l.status === "INACTIVE")) ? ", so it may be out of date" : ""}`); }
+  }
+  if (n.id === "c:kiwisaver") about.push("locked until 65, except for a first home");
+  if (n.kind === "root" && S.last_sync) about.push(`updated ${ago(S.last_sync)}`);
+  group("now", is, about);
+
+  // how it has changed
+  const ch = [[30, "in 30 days"], [90, "in 3 months"], [365, "in a year"]].map(([d, label]) => { const j = back(L, d); if (j === null) return null; const diff = now - Sx[j]; return Math.abs(diff) >= 1 ? [rough(j) + signed(diff), label] : null; });
+  if (n.kind === "root") {
+    const j = back(L, 30), m = j === null ? null : [...N.own.kids, ...(N.owe ? [N.owe] : [])].map(k => ({ k, d: raw(k, L, false) - raw(k, j, false) })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0];
+    if (m && Math.abs(m.d) >= 1) ch.push([signed(m.d), `from ${m.k.id === "owe" ? "what you owe" : esc(m.k.name.toLowerCase())}, the most in 30 days`]);
+  }
+  group("change", ch);
+
+  // the high and low points
+  const pts = []; let hi = 0, lo = 0; Sx.forEach((v, i) => { if (v > Sx[hi]) hi = i; if (v < Sx[lo]) lo = i; });
+  if (Sx[hi] - Sx[lo] >= 1) pts.push([rough(hi) + fmt(Sx[hi]), `highest, ${hi === L ? "today" : D(X.dates[hi])}`], [rough(lo) + fmt(Sx[lo]), `lowest, ${lo === L ? "today" : D(X.dates[lo])}`]);
+  const ends = {}; X.dates.slice(0, L + 1).forEach((d, i) => ends[d.slice(0, 7)] = i); const ms = Object.keys(ends).sort();
+  if (ms.length >= 3) {
+    let up = null, dn = null; for (let k = 1; k < ms.length; k++) { const d = Sx[ends[ms[k]]] - Sx[ends[ms[k - 1]]]; if (!up || d > up.d) up = { d, m: ms[k] }; if (!dn || d < dn.d) dn = { d, m: ms[k] }; }
+    const M = o => `<button class="w d" data-act="date" data-date="${X.dates[ends[o.m]]}">${monthYear(o.m + "-01")}</button>`;
+    if (up && up.d >= 1) pts.push([signed(up.d), `biggest rise, ${M(up)}`]); if (dn && dn.d <= -1) pts.push([signed(dn.d), `biggest fall, ${M(dn)}`]);
+  }
+  if (n.kind === "root") {
+    const steps = [0, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+    steps.filter(t => t <= now).slice(-1).forEach(t => { let c = null; for (let i = 1; i <= L; i++) if (Sx[i - 1] < t && Sx[i] >= t) c = i; if (c !== null) pts.push([fmt(t), `passed ${D(X.dates[c])}`]); });
+    const next = steps.find(t => t > now); if (next !== undefined) pts.push([fmt(next - now), `to go to ${fmt(next)}`]);
+  }
+  group("highs and lows", pts);
+
+  // at this rate
+  if (n.kind !== "holding" && end() > L) {
+    const each = (val(n, inDays(365), false) - now) / 12, go = (days, label) => { const i = inDays(days); return ["~" + fmt(val(n, i, false)), `<button class="w d" data-act="date" data-date="${X.dates[i]}">${label}</button>`, 1]; };
+    if (Math.abs(each) >= 1) group("at this rate", [["~" + signed(each), "a month", 1], go(365, "in a year"), go(5 * 365.25, "in 5 years"), go(10 * 365.25, "in 10 years")], n.kind === "root" ? ["each account carries on as in its last six months, and schedules are followed exactly"] : []);
+    else if (n.kind === "root" || n.kind === "leaf") group("at this rate", [], ["about the same a year from now"]);
+  }
+
+  // what prices did, apart from money in and out
+  const g = gain(n, 0, L), P = [], note = [], Pc = r => pctText(r) || "0%", growth = ["shares", "crypto", "kiwisaver"];
+  if (n.kind === "holding" && n.h.change24h) P.push([Pc(n.h.change24h / 100), "in 24 hours"]);
+  if (n.kind !== "holding") { let m = 0; (function walk(k) { if (k.kind === "leaf") k.leaf.holdings.forEach(h => { if (h.change24h) m += h.value - h.value / (1 + h.change24h / 100); }); else k.kids.forEach(walk); })(n); if (Math.abs(m) >= 1 && n.sign > 0) P.push([signed(m), "in 24 hours"]); }
+  if (g && L - g.from >= 1 && (Math.abs(g.d) >= 1 || Math.abs(g.r) >= .0005)) {
+    [[30, "in 30 days"], [90, "in 3 months"], [365, "in a year"]].forEach(([dd, label]) => { const j = back(L, dd); if (j === null || j <= g.from) return; const k = gain(n, j, L); if (k) P.push([Pc(k.r), `${label}, ${signed(k.d) || "0"}`]); });
+    P.push([Pc(g.r), `since ${D(X.dates[g.from])}, ${signed(g.d) || "0"}`]);
+    if (n.kind !== "holding" && (function walk(m) { return m.kind === "leaf" ? (growth.includes(m.leaf.cls) && !priced(m).length) : m.kind !== "holding" && m.kids.some(walk); })(n)) note.push("leaves out accounts that don't send prices");
+  } else if (l && l.source === "sync" && l.status !== "GONE" && growth.includes(l.cls) && !priced(n).length) note.push("no prices come through for this one, so a gain can't be told apart from money you added");
+  group("from prices alone", P, note);
+
+  let ft = 0; while (n.kind !== "holding" && ft < L && isEst(n, ft)) ft++;
+  if (n.kind === "holding") group("history", [], ["follows the account it sits in"]);
+  else if (ft > 0) group("history", [], [`estimated before ${D(X.dates[ft])}. estimates are light, with ~ and a dashed line`]);
+  return G;
+}
+function factsHTML(n) {
+  return `<div class="facts">${facts(n).map(g => `<div class="f"><h2>${g.title}</h2>${g.rows.map(([v, t, soft]) => `<p class="r"><b${soft || v[0] === "~" ? ' class="soft"' : ""}>${v}</b><span>${t}</span></p>`).join("")}${g.notes.map(t => `<p>${t}</p>`).join("")}</div>`).join("")}</div>`;
+}
+
+// ---------------------------------------------------------------- doing things
+const flip = (set, id) => set.has(id) ? set.delete(id) : set.add(id);
+function toggle(id) { const n = N[id]; if (!n) return; flip(n.kids.length ? open : story, id); just = id; draw(); }
+function toggleStory(id) { flip(story, id); just = id; draw(); }
+function goTo(id, withStory) { const n = N[id]; if (!n) return; focus = id; if (n.kind === "root") open.add("nw"); if (withStory || !n.kids.length) story.add(id); just = "screen"; draw(); window.scrollTo(0, 0); }
+function reveal(n) { if (MOBILE) return goTo(n.id); for (let p = n.parent; p; p = p.parent) open.add(p.id); if (n.kids.length) open.add(n.id); else story.add(n.id); just = n.id; draw(); const r = $(`.row[data-id="${CSS.escape(n.id)}"]`); if (r) { r.focus({ preventScroll: true }); r.scrollIntoView({ block: "center", behavior: "smooth" }); } }
+function goDate(iso) { let i = 0; X.dates.forEach((d, k) => { if (d <= iso) i = k; }); asOf = i === last() ? null : i; peek = null; paint(); }
+function stepDay(by) { const L = last(), E = end(); let i = (asOf ?? L); if (Math.abs(by) === 1) i += by; else { const j = by < 0 ? back(i, 30) : (() => { const t = T[i] + 30 * DAY; let k = i; while (k < E && T[k] < t) k++; return k; })(); i = j ?? 0; } i = Math.max(0, Math.min(E, i)); asOf = i === L ? null : i; paint(); }
+function setLens(k) { lens = k; paint(); }
+function setRange(v) { range = v; draw(); }
+function clearUnder(n) { const ks = keysUnder(n); Object.keys(F).forEach(k => { if (ks.some(x => k === x || k.startsWith(x + "/"))) delete F[k]; }); }
+function whatIf(n, factor) { clearUnder(n); if (factor !== 1) keysUnder(n).forEach(k => F[k] = factor); draw(); }
+const affected = n => Math.abs(val(n, last(), true) - val(n, last(), false)) > .5;
+const LOST = "that didn't go through. try again";
+async function send(p, body) { try { return await api(p, body) || {}; } catch (e) { if (e && e.message === "signedout") { busy = ""; await load(); } return { ok: false, error: LOST, lost: true }; } }     // never leaves "syncing" on the screen
+async function doSync() { busy = "syncing"; paint(); const r = await send("/api/sync", {}); busy = ""; if (r.lost) { note = LOST; return paint(); } await load(); }
+async function change(p, body) { const r = await send(p, body); if (r.ok === false) note = esc(r.error); }
+async function doRebuild() { busy = "rebuilding the past year"; paint(); const r = await send("/api/rebuild-history", {}); busy = ""; note = r.ok ? (r.days_added ? `rebuilt ${r.days_added} days of history` : "history already goes back a year") : "couldn't rebuild: " + esc(r.error); await load(); }
+async function showPhone() { const r = await send("/api/phone"); if (r.lost) { note = LOST; return paint(); } P = r; phonePanel = true; adding = importing = false; just = "form"; draw(); const f = $(".form"); if (f) f.scrollIntoView({ block: "center", behavior: "smooth" }); }
+function startAdd() { if (MOBILE) { focus = "nw"; open.add("nw"); } adding = true; importing = false; editing = null; phonePanel = false; just = "form"; draw(); const f = $("#mName"); if (f) { f.focus({ preventScroll: true }); f.closest(".form").scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
+function startImport() { if (MOBILE) { focus = "nw"; open.add("nw"); } importing = true; adding = false; editing = null; phonePanel = false; just = "form"; draw(); const f = $("#impBal"); if (f) f.scrollIntoView({ block: "center", behavior: "smooth" }); }
+async function saveItem() {
+  if ($("#bName")) return saveBudget();
+  const body = { name: $("#mName").value.trim(), cls: $("#mCls").value, value: Math.abs(parseNum($("#mVal").value)), note: $("#mNote").value.trim(), sched_every: $("#mEvery").value, sched_amount: parseNum($("#mStep").value) || 0, sched_next: $("#mNext").value };
+  if (!body.name || isNaN(body.value)) { note = "it needs a name and an amount"; return paint(); }
+  if (body.sched_every && (!body.sched_amount || !body.sched_next)) { note = "to make it change on its own, add the amount and the next date too"; return paint(); }
+  if (editing) body.id = editing;
+  const wasNew = !editing;
+  let r; try { r = await api("/api/manual", body); } catch (e) { r = { error: "that didn't save. try again" }; }
+  if (!r || r.ok === false || r.error) { note = esc((r && r.error) || "that didn't save. try again"); return paint(); }
+  adding = false; editing = null; note = ""; await load();
+  if (wasNew) { const n = Object.values(N).find(x => x.kind === "leaf" && x.leaf.source === "manual" && x.leaf.name === body.name); if (n) reveal(n); }
+}
+async function runImport() {
+  const f = $("#impFile").files[0], bal = parseNum($("#impBal").value);
+  if (!f || !bal) { note = "choose the file and type today's balance"; return paint(); }
+  const b64 = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result.split(",")[1]); r.readAsDataURL(f); });
+  busy = "importing"; paint(); const r = await send("/api/import/student-loan", { file: b64, balance: bal }); busy = "";
+  note = r.ok && !r.usual_repayment ? `imported ${r.transactions} transactions. no repayments yet, so it stays as it is` : r.ok ? `imported ${r.transactions} transactions. usual repayment ${fmt(r.usual_repayment, 2)}${r.yearly_fees ? `, less ${fmt(r.yearly_fees)} in yearly fees, so ${fmt(r.net_per_fortnight, 2)}` : ""} a fortnight. next on ${shortDate(r.next_deduction)}${r.paid_off ? `, paid off around ${monthYear(r.paid_off)}` : ""}` : esc(r.error);
+  if (!r.ok) return paint();
+  importing = false; await load();
+}
+
+async function runAct(el) {
+  const a = el.dataset.act, d = el.dataset;
+  if (a === "ob") return obAct(d.do);
+  if (a === "hreconnect") return startLogin((ME && ME.name) || "");
+  if (a === "obopen") return obOpen(d.step || "bank");
+  if (a === "hintok") { try { localStorage.setItem("jm-hint", "1"); } catch (e) {} hinted = true; return paint(); }
+  if (a === "lens") return setLens((lens + 1) % LENS.length);
+  if (a === "dollars") return setLens(0);
+  if (a === "range") return setRange(+d.v);
+  if (a === "date") return goDate(d.date);
+  if (a === "today") { asOf = peek = null; return paint(); }
+  if (a === "undoall") { F = {}; return draw(); }
+  if (a === "undo") return whatIf(N[d.id], 1);
+  if (a === "ok") { note = ""; return paint(); }
+  if (a === "sync") return doSync();
+  if (a === "rebuild") return doRebuild();
+  if (a === "add") return startAdd();
+  if (a === "import") return startImport();
+  if (a === "empty") { showEmpty = !showEmpty; return draw(); }
+  if (a === "unhide") { await change("/api/accounts/" + encodeURIComponent(d.key), { hidden: false }); return load(); }
+  if (a === "hide") { await change("/api/accounts/" + encodeURIComponent(d.id), { hidden: true }); story.delete(d.id); return load(); }
+  if (a === "pick") { picking = d.id; return draw(); }
+  if (a === "setcls") { picking = null; await change("/api/accounts/" + encodeURIComponent(d.id), { cls: d.cls }); return load(); }
+  if (a === "edit") { editing = editing === +d.mid ? null : +d.mid; adding = importing = phonePanel = false; just = "form"; return draw(); }
+  if (a === "del") { deleting = +d.mid; return draw(); }
+  if (a === "really") { deleting = null; await change(`/api/manual/${d.mid}/delete`, {}); return load(); }
+  if (a === "preset") { const [nm, c, s] = JSON.parse(d.p); $("#mName").value = nm; $("#mCls").value = c; $("#mNote").value = s; hugAll(); return $("#mVal").focus(); }
+  if (["badd", "bstart", "bedit", "bdel", "breally", "payee", "sortto"].includes(a)) return budgetAct(a, d);
+  if (a === "save") return saveItem();
+  if (a === "importgo") return runImport();
+  if (a === "cancel") { adding = importing = phonePanel = false; editing = null; return draw(); }
+  if (a === "story") return toggleStory(d.id);
+  if (a === "phone") return showPhone();
+  if (a === "awaycopy") { try { await navigator.clipboard.writeText(P.away.url); note = "link copied"; } catch (e) { note = "select the link and copy it"; } return paint(); }
+}
+
+// ---------------------------------------------------------------- pointer and keys
+const stage = $("#stage");
+let drag = null, swallow = false;
+let holdT = null;
+stage.addEventListener("click", e => {
+  if (swallow) { swallow = false; return; }
+  const act = e.target.closest("[data-act]"); if (act) { e.stopPropagation(); return runAct(act); }
+  if (e.target.closest(".form")) return;
+  const row = e.target.closest(".row"); if (!row) return;
+  if (MOBILE) {
+    const n = N[row.dataset.id]; if (!n) return;
+    if (!row.classList.contains("root")) return goTo(n.id);                     // a row: go into it (or back out to it)
+    if (n.kind === "root") { flip(open, "nw"); just = "kids"; return draw(); }    // the number: open or close it
+    return goTo(n.parent.id);                                                    // any other number: step back out
+  }
+  if (e.target.closest(".sp")) return toggleStory(row.dataset.id);
+  toggle(row.dataset.id);
+});
+stage.addEventListener("contextmenu", e => { if (MOBILE) e.preventDefault(); });
+$("#status").addEventListener("click", e => { const act = e.target.closest("[data-act]"); if (act) runAct(act); });
+// what if: drag any number up or down
+// On the Mac you drag the number up or down. On a phone you slide a row sideways, and holding it opens its history.
+stage.addEventListener("pointerdown", e => {
+  swallow = false; clearTimeout(holdT);
+  if (e.button || e.target.closest("[data-act], .form, .story")) return;
+  const el = MOBILE ? e.target.closest(".row") : e.target.closest(".val"); if (!el) return;
+  const row = el.closest(".row"), n = N[row.dataset.id]; if (!n) return;
+  const keys = keysUnder(n); drag = { n, x: e.clientX, y: e.clientY, keys, start: Object.fromEntries(keys.map(k => [k, F[k] ?? 1])), on: false };
+  if (MOBILE) holdT = setTimeout(() => { drag = null; swallow = true; if (row.classList.contains("root")) toggleStory(n.id); else goTo(n.id, true); }, 480);
+});
+window.addEventListener("pointermove", e => {
+  if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.abs(dx) > 8 || Math.abs(dy) > 8) clearTimeout(holdT);
+  const d = MOBILE ? dx : -dy, slack = MOBILE ? 12 : 6;
+  if (!drag.on && (Math.abs(d) < slack || (MOBILE && Math.abs(dy) > Math.abs(dx)))) return;
+  drag.on = true; let m = Math.exp((d - Math.sign(d) * slack) * (MOBILE ? .005 : .006)); if (Math.abs(m - 1) < .015) m = 1;
+  drag.keys.forEach(k => { const f = drag.start[k] * m; if (Math.abs(f - 1) < 1e-9) delete F[k]; else F[k] = f; }); paint();
+});
+window.addEventListener("pointercancel", () => { clearTimeout(holdT); drag = null; });
+window.addEventListener("pointerup", () => { clearTimeout(holdT); if (drag && drag.on) { swallow = true; draw(); } drag = null; });
+// the line of time along the bottom
+const time = $("#time");
+// Where a day sits on the line: the past spread evenly up to the mark, then the future, closer days given more room.
+function posOf(i) { const L = last(), E = end(); if (i <= L) return L ? (T[i] - T[0]) / (T[L] - T[0]) * PAST_W : PAST_W; return PAST_W + Math.sqrt((T[i] - T[L]) / (T[E] - T[L])) * (1 - PAST_W); }
+const timeAt = e => {
+  const L = last(), E = end(), f = Math.max(0, Math.min(1, e.clientX / window.innerWidth));
+  if (Math.abs(f - PAST_W) < .006) return L;                                  // a little give around today
+  const t = f <= PAST_W ? T[0] + (L ? f / PAST_W : 1) * (T[L] - T[0]) : T[L] + ((f - PAST_W) / (1 - PAST_W)) ** 2 * (T[E] - T[L]);
+  let b = 0, bd = Infinity; T.forEach((x, i) => { const d = Math.abs(x - t); if (d < bd) { bd = d; b = i; } }); return b; };
+const timeTouch = e => { if (!X) return; const i = timeAt(e); asOf = i === last() ? null : i; peek = null; tHover = true; paint(); };
+time.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") { time.setPointerCapture(e.pointerId); timeTouch(e); } });
+time.addEventListener("pointermove", e => { if (!X) return; if (e.pointerType !== "mouse") return timeTouch(e); tHover = true; peek = timeAt(e); paint(); });
+time.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") { tHover = false; paint(); } });
+time.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse") return; tHover = false; peek = null; paint(); });
+time.addEventListener("click", e => { const i = timeAt(e); asOf = i === last() ? null : i; peek = null; paint(); });
+
+stage.addEventListener("keydown", e => {
+  const row = e.target.closest(".row"); if (!row || e.target !== row) return;
+  const rows = $$("#stage .row"), k = rows.indexOf(row), n = N[row.dataset.id];
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const t = rows[k + (e.key === "ArrowDown" ? 1 : -1)]; if (t) { t.focus(); t.scrollIntoView({ block: "nearest" }); } }
+  else if (e.key === "Enter") { e.preventDefault(); toggle(n.id); }
+  else if (e.key === " ") { e.preventDefault(); toggleStory(n.id); }
+  else if (e.key === "ArrowRight" && n.kids.length && !open.has(n.id)) { e.preventDefault(); toggle(n.id); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); if (open.has(n.id) && n.kids.length) toggle(n.id); else if (n.parent) { const p = $(`.row[data-id="${CSS.escape(n.parent.id)}"]`); if (p) p.focus(); } }
+});
+stage.addEventListener("keydown", e => { if (!ob && e.key === "Escape" && e.target.matches("input, select")) { e.stopPropagation(); adding = importing = phonePanel = false; editing = null; return draw(); }
+  if (ob && e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); const go = stage.querySelector(".words .w.on"); if (go) obAct(go.dataset.do); } });
+document.addEventListener("keydown", e => {
+  if (ob || !X || e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target, typing = t.matches && t.matches("input, select, textarea");
+  if (typing) return;
+  if (e.key === "Escape") { asOf = peek = null; lens = 0; F = {}; note = ""; picking = deleting = sorting = null; adding = importing = phonePanel = false; editing = null; return draw(); }
+  if (e.key >= "1" && e.key <= "5") return setLens(+e.key - 1);
+  if (e.key === ",") return stepDay(-1); if (e.key === ".") return stepDay(1);
+  if (e.key === "<") return stepDay(-30); if (e.key === ">") return stepDay(30);
+  if (e.key === "?" || e.key === "/") { e.preventDefault(); return $("#q").focus(); }
+  if (e.key === "ArrowDown" && !(t.closest && t.closest(".row"))) { e.preventDefault(); const r = $("#stage .row"); return r && r.focus(); }
+  if (e.key.length === 1 && e.key !== " ") $("#q").focus();   // start typing anywhere
+});
+
+// ---------------------------------------------------------------- the prompt: find anything, do anything
+const q = $("#q"), cmd = $("#cmd"), sugg = $("#sugg");
+let list = [], sel = 0, nav = false;
+const RULES = [["a number's size", "is how much it is"], ["solid", "is what you have. hollow is what you owe, or have already spent"], ["thinner numbers", "are less certain. the further ahead, the thinner"]];
+const HELP = MOBILE ? [...RULES,
+  ["tap a number", "to see what it's made of. tap it again to come back out"], ["hold a number", "for its history"], ["slide a number sideways", "to ask what if it were less or more"],
+  ["slide along the bottom", "to go to any day. right of the mark is the future, at this rate"], ["tap $", "to switch between dollars, share, change and gain"]] : [...RULES,
+  ["click a number", "to see what it's made of"], ["point at a row, click its line", "for its history"], ["drag a number up or down", "to ask what if it were more or less"],
+  ["move along the bottom", "to go to any day. right of the mark is the future, at this rate"], ["click $ or press 1 to 5", "to switch between dollars, share, change and gain"],
+  [", and .", "step a day. < and > step a month"], ["arrows, enter, space", "move, open, history"], ["esc", "puts everything back"], ["type anywhere", "to find anything, or try: crypto -50%"]];
+function commands() {
+  const c = [], put = (group, list) => list.forEach(x => c.push([x[0], x[1], x[2] || "", group]));
+  put("do", [...(CLOUD ? [["check for newer numbers", async () => { urgent = true; await load(); note = S.last_sync ? "updated " + ago(S.last_sync) : ""; paint(); }]]
+      : [["sync now", doSync], ["add something", startAdd], [X.budget ? "add to the budget" : "make a budget", () => startBudget()], ["import student loan from myIR", startImport], ["rebuild past year", doRebuild]]),
+    ["undo what if", () => { F = {}; draw(); }]]);
+  put("go", [...(N.b ? [["budget", () => { if (MOBILE) return goTo("b"); ["nw", "b", "b:in", "b:out"].forEach(id => open.add(id)); just = "b"; draw(); const r = $('.row[data-id="b"]'); if (r) r.scrollIntoView({ block: "center", behavior: "smooth" }); }]] : []), ["back to today", () => { asOf = peek = null; paint(); }], ["in a year, at this rate", () => goAhead(365)], ["in 5 years, at this rate", () => goAhead(5 * 365.25)], ["in 10 years, at this rate", () => goAhead(10 * 365.25)],
+    ...(MOBILE ? [["back to just the number", () => { just = "screen"; focus = "nw"; open.clear(); story.clear(); adding = importing = false; editing = null; draw(); window.scrollTo(0, 0); }]]
+      : [["open everything", () => { Object.values(N).forEach(n => n.kids.length && open.add(n.id)); just = "nw"; draw(); }], ["close everything", () => { just = "nw"; open.clear(); story.clear(); adding = importing = phonePanel = false; editing = null; draw(); }]])]);
+  put("show", [...LENS.map(([, l], k) => ["show " + l, () => setLens(k)]), ["3 months of history", () => setRange(90)], ["1 year of history", () => setRange(365)], ["all history", () => setRange(0)],
+    [showEmpty ? "hide what's empty" : "show what's empty", () => { showEmpty = !showEmpty; draw(); }], ["invert", () => setInv(!document.documentElement.classList.contains("inv"))],
+    ...X.hidden.map(h => [`show ${h.name.toLowerCase()} again`, async () => { await change("/api/accounts/" + encodeURIComponent(h.key), { hidden: false }); load(); }])]);
+  if (HOSTED) put("connect", [["connect: manage bank connections", () => startLogin((ME && ME.name) || "")], ["connect: add Swyftx crypto", () => obHosted("crypto")], ["sign out", () => signOut(false)], ["delete my account", () => obHosted("delete")]]);
+  else if (S.local && !MOBILE) put("connect", [["phone: see this on your phone", () => showPhone()], ["connect accounts: bank, Sharesies, Wise, Swyftx", () => obOpen("bank")],
+    ["copy account outline for Claude", async () => { const r = await send("/api/shapes"); if (r.lost) { note = LOST; return paint(); } try { await navigator.clipboard.writeText(JSON.stringify(r)); note = "copied. it lists what each provider sends, with every name and figure left out"; } catch (e) { note = "couldn't copy"; } paint(); }]]);
+  put("your numbers", Object.values(N).map(n => [n.name.toLowerCase(), () => reveal(n), n.kind === "root" ? "" : flowing(n) ? "budget" : (n.parent.kind === "root" ? "" : n.parent.name.toLowerCase())]));
+  return c;
+}
+function findNode(text) { const t = text.trim().toLowerCase(); if (!t) return null; const all = Object.values(N); return all.find(n => n.name.toLowerCase() === t) || all.find(n => n.name.toLowerCase().startsWith(t)) || all.find(n => n.name.toLowerCase().includes(t)); }
+function suggest() {
+  const text = q.value.trim().toLowerCase(); list = [];
+  if (!X) return;
+  let m;
+  const isDate = /^(\d{1,2}\s+[a-z]{3,}\s+\d{4}|[a-z]{3,}\s+\d{4}|\d{4}-\d{2}-\d{2})$/.test(text);
+  if ((m = text.match(/^(.+?)\s*([+\-−]\s*\d+(?:\.\d+)?)\s*%$/))) { const n = findNode(m[1]), p = parseNum(m[2].replace(/\s/g, "")); if (n && p > -100) list.push([`what if ${n.name.toLowerCase()} were ${p > 0 ? "up" : "down"} ${Math.abs(p)}%`, () => whatIf(n, 1 + p / 100)]); }
+  else if (!isDate && (m = text.match(/^(.+?)\s+=?\s*\$?(\d[\d,]*(?:\.\d+)?)$/))) { const n = findNode(m[1]), target = parseNum(m[2]), base = n ? (n.kind === "line" ? n.line.amount : val(n, last(), false)) : 0; if (n && base > 0) list.push([`what if ${n.name.toLowerCase()} were ${fmt(target)}${n.kind === "line" ? " every " + stretch[n.line.every] : ""}`, () => whatIf(n, target / base)]); }
+  if ((m = text.match(/^in\s+(\d+|a|an|one)\s+(year|month|week)s?$/))) { const k = /^\d/.test(m[1]) ? +m[1] : 1, d = k * { year: 365.25, month: 30.44, week: 7 }[m[2]]; if (d > 0 && d <= YEARS * 365.25) list.push([`in ${k === 1 ? "a" : k} ${m[2]}${k === 1 ? "" : "s"}, at this rate`, () => goAhead(d)]); }
+  if (isDate) { const d = new Date(/^[a-z]/.test(text) ? "1 " + text : /^\d{4}-/.test(text) ? text + "T00:00" : text); if (!isNaN(d)) { const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; if (iso >= X.dates[0] && iso <= X.dates[end()]) list.push([`go to ${shortDate(iso)}`, () => goDate(iso)]); } }
+  const toks = text.split(/\s+/).filter(Boolean);
+  const found = commands().filter(c => { const lc = c[0].toLowerCase(); return toks.every(t => lc.includes(t)); });
+  // best matches first: names that start with what you typed, then words that do
+  const rank = c => { const lc = c[0].toLowerCase(); return !text ? 0 : lc.startsWith(text) ? 0 : lc.split(/\s+/).some(w => w.startsWith(toks[0])) ? 1 : 2; };
+  list.push(...found.map((c, i) => [rank(c), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]));
+  if (text) list = list.slice(0, 14);
+  sel = Math.min(sel, Math.max(0, list.length - 1));
+  const line = (c, i) => `<div class="c${i === sel && (text || nav) ? " sel" : ""}" data-i="${i}"><span>${esc(text ? c[0] : c[0].replace(/^(show|connect:|phone:) /, ""))}</span>${c[2] ? `<span>${esc(c[2])}</span>` : ""}</div>`;
+  if (text) { sugg.className = "hits"; sugg.innerHTML = list.length ? list.map(line).join("") : `<div><span>nothing matches</span></div>`; return; }
+  const by = {}; list.forEach((c, i) => (by[c[3]] = by[c[3]] || []).push(line(c, i)));
+  const how = `<section class="how"><h2>how it works</h2>${HELP.map(h => `<div><b>${h[0]}</b> ${h[1]}</div>`).join("")}</section>`;
+  sugg.className = "all"; sugg.innerHTML = how + Object.entries(by).map(([g, ls]) => `<section><h2>${g}</h2>${ls.join("")}</section>`).join("");
+}
+function run(i) { const c = list[i]; q.value = ""; q.blur(); if (c) c[1](); }
+q.addEventListener("focus", () => { cmd.classList.add("open"); q.placeholder = "type to find anything"; sel = 0; nav = false; suggest(); });
+q.addEventListener("blur", () => { cmd.classList.remove("open"); q.placeholder = "_"; q.value = ""; });
+q.addEventListener("input", () => { sel = 0; nav = false; suggest(); });
+q.addEventListener("keydown", e => {
+  if (e.key === "Escape") { e.stopPropagation(); q.value = ""; q.blur(); }
+  else if (e.key === "Enter") { e.preventDefault(); if (q.value.trim() || nav) run(sel); }
+  else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sel = nav || q.value.trim() ? Math.max(0, Math.min(list.length - 1, sel + (e.key === "ArrowDown" ? 1 : -1))) : 0; nav = true; suggest(); const el = sugg.querySelector(".sel"); if (el) el.scrollIntoView({ block: "nearest" }); }
+});
+let wasOpen = false;                     // the press that opens the prompt must not also count as a press outside it
+cmd.addEventListener("mousedown", e => { wasOpen = cmd.classList.contains("open"); if (e.target !== q) e.preventDefault(); });
+cmd.addEventListener("click", e => { const c = e.target.closest(".c"); if (c) return run(+c.dataset.i); if (!MOBILE && wasOpen && e.target !== q && e.target.id !== "qx") q.blur(); });
+$("#qx").addEventListener("click", () => q.blur());
+
+// ---------------------------------------------------------------- loading
+let retry = null, tries = 0;
+async function load() {
+  try {
+    if (HOSTED && !session) {                       // not signed in: finish a connection in progress, or start at the beginning
+      if (ob) return;
+      if (keep.get("jm-login")) { if (await pollLogin(false)) return; if (ob) return; ob = { step: "bank", waiting: true, note: "", msg: "", lines: [] }; obDraw(); return pollLogin(true); }
+      ob = {}; return obGo("name");
+    }
+    if (HOSTED && keep.get("jm-login") && !(ob && ob.waiting)) { if (await pollLogin(false)) return; }     // back from managing connections
+    if (HOSTED) { ME = await api("/api/me"); document.title = ME.name ? ME.name + "'s " + ME.app : ME.app; }
+    S = await api("/api/state");
+    if (HOSTED) { S.version = UI_VERSION; if (ME.demo) S.demo = S.configured = true; if (S.syncing) setTimeout(() => { if (!ob) load(); }, 4000); }
+    if (S.version !== UI_VERSION && !CLOUD && !HOSTED) {      // the phone copy reads whatever version sent it; only the computer's own page needs to match
+      let tried = false; try { tried = sessionStorage.getItem("jm-restart") === UI_VERSION; sessionStorage.setItem("jm-restart", UI_VERSION); } catch (e) { tried = true; }
+      $("#stage").classList.add("opened");
+      if (!CLOUD && !tried) { $("#stage").textContent = "updating…"; try { await api("/api/restart", {}); } catch (e) {} setTimeout(() => location.reload(), 2500); return; }   // the running copy is older than these files: swap it
+      $("#stage").textContent = "__APP_NAME__ was updated, but the old version is still running. Restart the computer, or on a Mac double-click restart.command in the app's folder."; return; }
+    if (ob) return;
+    if (!CLOUD && !HOSTED && S.setup && S.setup.needed) { ob = {}; return obGo(!S.setup.owner ? "name" : !S.setup.akahu ? "bank" : "crypto"); }   // first time here
+    if (CLOUD && X && bundle && bundle.built === shownBuilt) return;     // nothing new since the last look
+    const pinned = asOf !== null && X ? X.dates[asOf] : null, got = await api("/api/explore");
+    X = got; T = X.dates.map(d => dayOf(d).getTime()); project(); clearTimeout(retry); retry = null;
+    if (CLOUD) shownBuilt = bundle.built; tries = 0;
+    if (pinned) { let i = 0; X.dates.forEach((d, k) => { if (d <= pinned) i = k; }); asOf = i === last() ? null : i; }      // the list of days may have moved: stay on the same day
+    peek = null; draw();
+  } catch (e) {
+    if (HOSTED && e && e.message === "signedout") return load();
+    if (HOSTED) { if (!X) { $("#stage").classList.add("opened"); $("#stage").textContent = "couldn't reach the server. check your connection, then open this again."; } return; }
+    console.error(e); const st = $("#stage");
+    if (!CLOUD && tries++ < 20) {                                      // the app is restarting, or was for a moment: keep what's here and look again shortly
+      if (!X) { st.classList.add("opened"); st.textContent = "one moment…"; }
+      clearTimeout(retry); retry = setTimeout(() => { retry = null; if (X && !idle()) tries = 0; load(); }, 3000); return;
+    }
+    if (!CLOUD && X) return;
+    st.classList.add("opened");
+    if (!CLOUD) { st.textContent = "This couldn't load. Close it and open it again. If it keeps happening, send Claude this: " + (e && e.message); return; }
+    if (X && e.message === "offline") return;      // keep showing what we have
+    if (e.message === "offline") st.textContent = "couldn't load. check your connection, then open this again.";
+    else if (e.message === "nokey" || e.message === "key") {
+      st.innerHTML = `<div class="form"><div class="facts"><div>${e.message === "key" ? "that link doesn't open this any more." : "this needs your private link."} on your computer, type phone in the app, then scan the square or paste the link here.</div></div>
+        <div class="line"><input id="ck" placeholder="paste your link" aria-label="Your private link" autocapitalize="off" autocorrect="off" spellcheck="false"></div><div class="words"><button class="w on" id="ckgo">open</button></div></div>`;
+      const go = () => { const v = $("#ck").value.trim(), m = /k=([\w-]+)/.exec(v) || /^([\w-]{16,})$/.exec(v); if (!m) return; try { localStorage.setItem("jm-k", m[1]); } catch (x) {} history.replaceState(null, "", "#k=" + m[1]); st.textContent = ""; st.classList.remove("opened"); load(); };
+      $("#ckgo").onclick = go; $("#ck").onkeydown = ev => { if (ev.key === "Enter") go(); };
+    } else st.textContent = "this couldn't be opened. on your computer, run the phone setup again. (" + (e && e.message) + ")";
+  }
+}
+load();
+if (HOSTED) {
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (keep.get("jm-login")) pollLogin(!session || !!(ob && ob.waiting)); else if (idle()) load(); } });
+  const A = plugin("App"); if (A && A.addListener) { A.addListener("appUrlOpen", e => { takeCode(e && e.url); pollLogin(true); });
+    if (A.getLaunchUrl) A.getLaunchUrl().then(u => { if (u && takeCode(u.url) && keep.get("jm-login")) pollLogin(true); }).catch(() => {}); A.addListener("appStateChange", st => { if (st.isActive && keep.get("jm-login")) pollLogin(true); });
+    A.addListener("backButton", () => { if ($("#cmd").classList.contains("open")) q.blur(); else if (!ob && MOBILE && focus !== "nw" && N[focus] && N[focus].parent) goTo(N[focus].parent.id); else A.exitApp(); }); }
+}
+const idle = () => !(ob || adding || importing || editing || drag || document.activeElement === q || (document.activeElement && document.activeElement.matches("input, select")));
+// On the phone: look for new numbers every minute while it's open, and the moment it's opened again.
+setInterval(() => { if (idle() && !document.hidden) load(); }, (CLOUD ? 60 : HOSTED ? 120 : 5 * 60) * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !HOSTED && idle()) { urgent = true; load(); } });
+window.addEventListener("resize", () => { clearTimeout(window.__rs); window.__rs = setTimeout(() => X && draw(), 150); });
+</script>
+</body>
+</html>
